@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="parchment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 11 ЕГЭ · правописание суффиксов</title>
+<style>
+:root{
+  --bg:#F6F2EA; --card:#EDE5D8; --ink:#1E293B; --accent:#B87324;
+  --suf:#B91C1C; --root:#1D4ED8; --muted:#6B6355;
+  --line:rgba(30,41,59,.18); --soft:rgba(30,41,59,.08);
+  --field:#F6F2EA; --good:#2E6B4F; --bar:rgba(246,242,234,.94);
+  --shadow:0 6px 18px rgba(30,41,59,.08);
+  --okbg:rgba(46,107,79,.08); --missbg:rgba(184,115,36,.08); --extrabg:rgba(185,28,28,.08);
+}
+html[data-theme="sage"]{
+  --bg:#F2F4EF; --card:#E3E8DF; --ink:#1F2D27; --accent:#A86024;
+  --suf:#9F1239; --root:#1E40AF; --muted:#5B665F;
+  --line:rgba(31,45,39,.18); --soft:rgba(31,45,39,.08);
+  --field:#F2F4EF; --good:#2E6B4F; --bar:rgba(242,244,239,.94);
+  --shadow:0 6px 18px rgba(31,45,39,.08);
+  --okbg:rgba(46,107,79,.08); --missbg:rgba(168,96,36,.08); --extrabg:rgba(159,18,57,.08);
+}
+html[data-theme="ishtar"]{
+  --bg:#0F172A; --card:#182338; --ink:#EFECE6; --accent:#DDA036;
+  --suf:#F87171; --root:#60A5FA; --muted:#A9B4C6;
+  --line:rgba(239,236,230,.18); --soft:rgba(239,236,230,.08);
+  --field:#0F172A; --good:#7AD9A0; --bar:rgba(15,23,42,.94);
+  --shadow:0 10px 24px rgba(0,0,0,.35);
+  --okbg:rgba(122,217,160,.10); --missbg:rgba(221,160,54,.10); --extrabg:rgba(248,113,113,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; padding:0 0 48px 0; background:var(--bg); color:var(--ink);
+  font-family:Georgia,'PT Serif','Times New Roman',serif; font-size:19px; line-height:1.5;}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 34px 8px; flex-wrap:wrap;}
+.brand{font-size:12px; letter-spacing:.22em; font-family:'Helvetica Neue',Arial,sans-serif; font-weight:600; color:var(--ink);}
+.brand span{color:var(--accent);}
+.topright{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.score{font-size:13px; letter-spacing:.12em; font-family:'Helvetica Neue',Arial,sans-serif; border:1px solid var(--accent); padding:6px 12px; color:var(--accent); background:var(--soft);}
+.themes{display:flex; gap:4px; background:var(--soft); padding:3px; border-radius:3px;}
+.theme-btn{font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid transparent; background:transparent; color:var(--muted); padding:6px 10px; cursor:pointer; border-radius:2px;}
+.theme-btn:hover{color:var(--ink);}
+.theme-btn.active{background:var(--card); color:var(--ink); border-color:var(--line);}
+.tabs{display:flex; gap:4px; flex-wrap:wrap; padding:10px 34px; position:sticky; top:0; z-index:50;
+  background:var(--bar); border-bottom:1px solid var(--line); backdrop-filter:blur(6px);}
+.tab{border:none; background:transparent; font:inherit; font-size:15px; padding:9px 14px; color:var(--muted);
+  cursor:pointer; border-radius:2px; text-decoration:none;}
+.tab:hover{color:var(--ink);}
+.tab.active{background:var(--ink); color:var(--bg);}
+main{padding:24px 34px 40px; max-width:1500px; margin:0 auto;}
+.step{display:block; scroll-margin-top:72px;}
+.step + .step{margin-top:36px; padding-top:30px; border-top:1px dashed var(--line);}
+.step-head{display:flex; align-items:baseline; gap:16px; margin-bottom:14px; flex-wrap:wrap;}
+.kicker{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-family:'Helvetica Neue',Arial,sans-serif; margin:0;}
+.step h2{font-size:clamp(28px,3.4vw,48px); line-height:1.1; margin:0; color:var(--ink);}
+.two-col{display:grid; grid-template-columns:minmax(300px,.95fr) minmax(0,1.35fr); gap:20px; align-items:start;}
+@media (max-width:1020px){.two-col{grid-template-columns:1fr;}}
+.card{background:var(--card); border:1px solid var(--line); padding:20px 24px; border-radius:4px; box-shadow:var(--shadow);}
+.card h3{margin:0 0 10px; font-size:22px; line-height:1.2; color:var(--ink);}
+.card p{margin:0 0 10px;}
+.tiny{font-size:15px; color:var(--muted); line-height:1.45;}
+.alg{counter-reset:alg; margin:8px 0 0; padding:0; list-style:none;}
+.alg li{position:relative; padding:8px 0 8px 46px; border-top:1px dashed var(--line);}
+.alg li::before{counter-increment:alg; content:counter(alg); position:absolute; left:0; top:8px; width:30px; height:30px;
+  border:1px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--accent);}
+.suf-table{width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:17px;}
+.suf-table td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+.suf-table td:first-child{font-weight:700; white-space:nowrap; color:var(--suf); font-size:19px;}
+.warn{border-left:4px solid var(--suf); background:var(--soft); padding:12px 16px; margin:12px 0; font-size:18px; color:var(--ink);}
+.part-r{color:var(--root);}
+.part-p{color:var(--root);}
+.part-s{color:var(--suf); font-weight:700;}
+.part-e{color:var(--muted);}
+.blank{display:inline-block; min-width:1.05em; border-bottom:2.5px solid var(--ink); margin:0 .08em;}
+.btn{font:inherit; cursor:pointer; border:1px solid var(--ink); background:var(--ink); color:var(--bg); padding:10px 22px; border-radius:2px;}
+.btn.ghost{background:transparent; color:var(--ink);}
+.btn:hover{opacity:.88;}
+.actions{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;}
+.good{color:var(--good);} .bad{color:var(--suf);}
+.split-item{padding:10px 0; border-bottom:1px dashed var(--line);}
+.split-word{font-size:46px; line-height:1.15; letter-spacing:0; font-weight:700; color:var(--ink);
+  white-space:nowrap; overflow-x:auto; padding:4px 0;}
+.sl{display:inline;}
+.cut{display:inline-block; width:0; height:1em; position:relative; vertical-align:baseline; cursor:pointer;}
+.cut::after{content:""; position:absolute; left:-10px; top:-0.12em; bottom:-0.12em; width:20px; cursor:pointer;}
+.cut::before{content:""; position:absolute; left:-1px; top:0; bottom:0; width:2px; background:transparent; pointer-events:none; z-index:3;}
+.cut:hover::before{background:var(--accent); opacity:.65;}
+.cut.on::before{background:var(--suf); opacity:1;}
+.split-msg{font-size:17px; color:var(--muted); min-height:1.2em; padding-top:2px;}
+.split-msg.good{color:var(--good);}
+.split-msg.bad{color:var(--suf);}
+.drill{margin-bottom:18px;}
+.drill-count{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-family:Arial,sans-serif;}
+.drill-word{font-size:50px; line-height:1.2; margin:12px 0 16px; min-height:1.2em; letter-spacing:.02em; font-weight:700; color:var(--ink);}
+.drill-opts{display:flex; gap:12px; flex-wrap:wrap;}
+.optbtn{font:inherit; font-size:26px; min-width:66px; padding:8px 18px; border:1px solid var(--ink); background:transparent; cursor:pointer; border-radius:2px; color:var(--ink);}
+.optbtn:hover{background:var(--ink); color:var(--bg);}
+.optbtn:disabled{opacity:.55; cursor:default;}
+.optbtn.right{border-color:var(--good); color:var(--good); opacity:1;}
+.optbtn.wrong{border-color:var(--suf); color:var(--suf); opacity:1;}
+.drill-note{font-size:18px; min-height:1.4em; margin-top:12px; color:var(--ink);}
+.drill-note.good{color:var(--good);}
+.drill-note.bad{color:var(--suf);}
+.drill-next{margin-top:12px;}
+.drill-final{font-size:40px;}
+.task{background:var(--card); border:1px solid var(--line); padding:18px 22px; margin-bottom:18px; border-radius:4px; box-shadow:var(--shadow);}
+.task-label{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-family:Arial,sans-serif;}
+.task-instr{font-size:17px; color:var(--muted); margin:4px 0 8px;}
+.row{display:grid; grid-template-columns:2em 1fr auto; gap:10px; align-items:baseline; padding:8px 4px; border-bottom:1px dashed var(--line);}
+.rnum{color:var(--muted);}
+.rwords{font-size:26px; line-height:1.2; font-weight:600; color:var(--ink);}
+.dot{color:var(--accent);}
+.verdict{font-size:14px; letter-spacing:.04em; font-family:Arial,sans-serif; color:var(--muted);}
+.rexp{display:none; grid-column:1 / -1; font-size:16px; line-height:1.4; color:var(--muted); padding:2px 0 4px 0;}
+.task.checked .rexp{display:block;}
+.row.ok .verdict{color:var(--good);}
+.row.missed .verdict{color:var(--accent);}
+.row.extra .verdict{color:var(--suf);}
+.row.ok{background:var(--okbg);}
+.row.missed{background:var(--missbg);}
+.row.extra{background:var(--extrabg);}
+.task-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding-top:12px;}
+.anslabel{font-size:16px; color:var(--ink);}
+.ansinput{font:inherit; font-size:22px; width:150px; padding:6px 10px; border:1px solid var(--line); background:var(--field); color:var(--ink); letter-spacing:.12em; border-radius:2px;}
+.ansinput::placeholder{color:var(--muted);}
+.tmsg{font-size:18px; color:var(--ink);}
+.tmsg.good{color:var(--good);}
+.tmsg.bad{color:var(--suf);}
+.miss-item{border-left:3px solid var(--suf); padding:6px 12px; margin:10px 0; background:var(--soft);}
+.miss-title{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--suf); font-family:Arial,sans-serif;}
+.miss-words{font-size:22px; color:var(--ink);}
+.miss-exp{font-size:16px; color:var(--muted);}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.duo-col{border:1px solid var(--line); padding:12px; background:var(--field); border-radius:3px;}
+.duo-col h4{margin:0 0 6px; color:var(--accent); font-size:19px;}
+.ex{font-size:24px; margin:4px 0;}
+.formula{border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 16px; margin:10px 0; background:var(--field); border-radius:3px;}
+.formula-q{font-size:20px; font-weight:bold; margin-bottom:6px;}
+.formula-line{padding:4px 0; font-size:18px;}
+.if{display:inline-block; border:1px solid var(--ink); padding:0 8px; margin-right:6px; font-family:monospace;}
+.pe{display:block; font-size:15px; color:var(--muted); margin-top:2px;}
+
+/* ==== морфемные метки ==== */
+.mword{display:inline-flex; align-items:baseline; white-space:nowrap;}
+.mpart{position:relative; display:inline-block; padding-top:.34em; line-height:1.05;}
+.mpart .mtxt{display:inline-block;}
+.mmark{position:absolute; left:-2px; top:0; width:calc(100% + 4px); height:.28em; overflow:visible; pointer-events:none;}
+.mmark path,.mmark rect{fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke;}
+.mpart.part-e .mmark{top:.30em; height:calc(100% - .30em); left:-3px; width:calc(100% + 6px);}
+
+.totop{position:fixed; right:22px; bottom:22px; width:46px; height:46px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  background:var(--accent); color:#fff; font-size:22px; line-height:1; box-shadow:var(--shadow); z-index:60;}
+html[data-theme="ishtar"] .totop{color:#0F172A;}
+</style>
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="brand">ЗАДАНИЕ 11 <span>·</span> ЕГЭ · РУССКИЙ ЯЗЫК</div>
+  <div class="topright">
+    <div class="score" id="topScore">Боевой КИМ: 0 / 5</div>
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button class="theme-btn active" type="button" data-theme="parchment">Пергамент</button>
+      <button class="theme-btn" type="button" data-theme="sage">Шалфей</button>
+      <button class="theme-btn" type="button" data-theme="ishtar">Ворота Иштар</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Содержание">
+  <a class="tab active" data-step="1" href="#step-1">1 · Корень и суффикс</a>
+  <a class="tab" data-step="2" href="#step-2">2 · Неизменяемые</a>
+  <a class="tab" data-step="3" href="#step-3">3 · −ИВ−/−ЕВ− vs −ЧИВ−/−ЛИВ−</a>
+  <a class="tab" data-step="4" href="#step-4">4 · Глаголы и −ВА−</a>
+  <a class="tab" data-step="5" href="#step-5">5 · Вишенки и ночёвки</a>
+  <a class="tab" data-step="6" href="#step-6">6 · Боевой КИМ</a>
+</nav>
+<main>
+
+<section class="step" id="step-1" data-step="1">
+  <div class="step-head">
+    <p class="kicker">Шаг 1 · разминка</p>
+    <h2>Увидеть морфему</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Как отрезать корень от суффикса</h3>
+      <ol class="alg">
+        <li><b>Окончание.</b> Измени слово: причудливый → причудливая. Что изменилось — окончание.</li>
+        <li><b>Корень.</b> Подбери родню: причуда, причудливый. Общая часть — причуд-.</li>
+        <li><b>Суффикс.</b> Всё, что осталось между корнем и окончанием, — суффикс. Или суффиксы.</li>
+      </ol>
+      <p class="tiny">Корень — синий. Суффикс — красный. Кликай между буквами: нож ставит зарубки. Нужны две — перед суффиксом и после него.</p>
+      <div class="actions">
+        <button class="btn" id="splitCheck">Проверить</button>
+        <button class="btn ghost" id="splitReset">Сброс</button>
+      </div>
+    </div>
+    <div class="card" id="splitList"></div>
+  </div>
+</section>
+
+<section class="step" id="step-2" data-step="2">
+  <div class="step-head">
+    <p class="kicker">Шаг 2 · неизменяемые</p>
+    <h2>Ловушка слепоты</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Их не проверяют — их узнают</h3>
+      <table class="suf-table">
+        <tr><td>-ИЗН-</td><td>новизна, белизна</td></tr>
+        <tr><td>-ИН- / -ИНК-</td><td>горошина, соломинка</td></tr>
+        <tr><td>-ОВАТ- / -ЕВАТ-</td><td>синеватый, ноздреватый</td></tr>
+        <tr><td>-ЧАТ- / -АТ-</td><td>дощатый, ступенчатый</td></tr>
+        <tr><td>-ИСТ-</td><td>порывистый, ухватистый</td></tr>
+        <tr><td>-ЛИВ- / -ЧИВ-</td><td>причудливый, обидчивый</td></tr>
+        <tr><td>-ЕНЬК- / -ОНЬК-</td><td>тихонько, свеженький</td></tr>
+      </table>
+      <div class="warn"><b>Главная ловушка.</b> Ты НЕ видишь эти суффиксы в слове, не запоминаешь их и путаешь с изменяемыми. Услышь суффикс — и не ищи правило.</div>
+      <p class="tiny">Проверка на глаз: если гласная не проверяется ударением и не «убегает» при спряжении — суффикс неизменяемый.</p>
+    </div>
+    <div id="block2Tasks"></div>
+  </div>
+</section>
+
+<section class="step" id="step-3" data-step="3">
+  <div class="step-head">
+    <p class="kicker">Шаг 3 · главная ловушка</p>
+    <h2>Кто в доме хозяин: Ч/Л или суффикс?</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>−ЧИВ−/−ЛИВ− против −ИВ−/−ЕВ−</h3>
+      <div class="duo">
+        <div class="duo-col">
+          <h4>−ЧИВ− / −ЛИВ−</h4>
+          <p>Ч или Л — в суффиксе:</p>
+          <p class="ex" data-parts="обид:r,чив:s,ый:e"></p>
+          <p class="ex" data-parts="причуд:r,лив:s,ый:e"></p>
+          <p>Всегда <b>И</b>.</p>
+        </div>
+        <div class="duo-col">
+          <h4>−ИВ− / −ЕВ−</h4>
+          <p>Л/Ч — в корне: миндаль, эмаль, фасоль, дюраль, гуттаперча.</p>
+          <p class="ex" data-parts="миндал:r,ев:s,ый:e"></p>
+          <p class="ex" data-parts="гуттаперч:r,ев:s,ый:e"></p>
+          <p><b>−ИВ−</b> под ударением: красИвый. <b>−ЕВ−</b> без ударения.</p>
+        </div>
+      </div>
+      <div class="warn">Исключения: милостИвый, юродИвый.</div>
+    </div>
+    <div class="card">
+      <div class="drill" id="drill3">
+        <div class="drill-count"></div>
+        <div class="drill-word"></div>
+        <div class="drill-opts"></div>
+        <div class="drill-note"></div>
+        <div class="drill-next"><button type="button" class="btn">Дальше →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-4" data-step="4">
+  <div class="step-head">
+    <p class="kicker">Шаг 4 · глаголы</p>
+    <h2>−ОВА−/−ЕВА− или −ЫВА−/−ИВА−? И коварный −ВА−</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Спрягаем — и видно</h3>
+      <div class="formula">
+        <div class="formula-q">Я что делаю?</div>
+        <div class="formula-line"><span class="if">−УЮ / −ЮЮ</span> → <b>−ОВА−/−ЕВА−</b><span class="pe">заведую → заведовать; ночую → ночевать</span></div>
+        <div class="formula-line"><span class="if">−ЫВАЮ / −ИВАЮ</span> → <b>−ЫВА−/−ИВА−</b><span class="pe">разглядываю → разглядывать; настаиваю → настаивать</span></div>
+      </div>
+      <div class="warn"><b>Ударный −ВА−</b> (ловушки): затмевать, продлевать, застревать, разевать, увещевать, обуревать, намереваться, недоумевать, преодолевать, одолевать.</div>
+      <p class="tiny">Пары: запевать (петь) — запивать (пить); развевать (веять) — развивать (вить).<br>
+      Перед −Л−, −ВШ− гласная инфинитива сохраняется: клеить → клеил, клеивший; таять → таял, таявший.</p>
+    </div>
+    <div>
+      <div class="card">
+        <div class="drill" id="drill4">
+          <div class="drill-count"></div>
+          <div class="drill-word"></div>
+          <div class="drill-opts"></div>
+          <div class="drill-note"></div>
+          <div class="drill-next"><button type="button" class="btn">Дальше →</button></div>
+        </div>
+      </div>
+      <div id="block4Tasks" style="margin-top:18px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-5" data-step="5">
+  <div class="step-head">
+    <p class="kicker">Шаг 5 · точечные ловушки</p>
+    <h2>Вишенки, креслица и ночёвки</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Микро-шпаргалка</h3>
+      <p><b>−ИНК− / −ЕНК−.</b> −инк− от слов на −ина: соломина → соломинка, горошина → горошинка. −енк− от слов на −ня/−на: вишня → вишенка, башня → башенка, песня → песенка. Запомнить: француженка, нищенка, монашенка.</p>
+      <p><b>−ЕЦ− / −ИЦ−.</b> м.р. — −ец−: владелец, кормилец. ж.р. — −иц−: владелица. ср.р.: ударное окончание — −ец− (письмецо), безударное — −иц− (креслице, платьице).</p>
+      <p><b>−ЕК− / −ИК−.</b> Гласная выпадает — −ек−: орешек → орешка, замочек → замочка. Гласная остаётся — −ик−: ключик → ключика, ларчик → ларчика.</p>
+      <p><b>О / Е / Ё после шипящих и Ц.</b> Под ударением — О: парчо́вый, камышо́вый. Без ударения — Е: гля́нцевый. В глаголах и отглагольных — Ё: ночёвка, тушёнка, дирижёр.</p>
+      <p><b>Наречия.</b> из−, до−, с− → −а (досуха, издавна); в−, на−, за− → −о (влево, наглухо).</p>
+    </div>
+    <div class="card">
+      <div class="drill" id="drill5">
+        <div class="drill-count"></div>
+        <div class="drill-word"></div>
+        <div class="drill-opts"></div>
+        <div class="drill-note"></div>
+        <div class="drill-next"><button type="button" class="btn">Дальше →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-6" data-step="6">
+  <div class="step-head">
+    <p class="kicker">Шаг 6 · боевой экзамен</p>
+    <h2>Пять номеров уровня КИМа</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Экзамен</h3>
+      <p>В каждом номере — 5 строк. Ответ: цифры строк, где в обоих словах пропущена одна и та же буква.</p>
+      <p class="tiny">После проверки суффиксы загораются алым, под каждой строкой — разбор.</p>
+      <div class="actions">
+        <button class="btn" id="mistakesBtn">Разобрать ошибки</button>
+      </div>
+      <div id="mistakePanel"></div>
+    </div>
+    <div id="block6Tasks"></div>
+  </div>
+</section>
+
+</main>
+<a class="totop" href="#top" aria-label="Наверх" title="Наверх">↑</a>
+
+<script>
+(function(){
+'use strict';
+
+function W(blank, parts){ return {blank:blank, parts:parts}; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function morphemeHTML(parts){
+  var out = '<span class="mword">';
+  parts.forEach(function(p){
+    var t = p[1];
+    out += '<span class="mpart part-' + t + '">';
+    if (t === 's'){
+      out += '<svg class="mmark" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 18 L50 3 L97 18"/></svg>';
+    } else if (t === 'r'){
+      out += '<svg class="mmark" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 18 Q50 3 97 18"/></svg>';
+    } else if (t === 'p'){
+      out += '<svg class="mmark" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 4 L97 4 L97 18"/></svg>';
+    } else if (t === 'e'){
+      out += '<svg class="mmark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96"/></svg>';
+    }
+    out += '<span class="mtxt">' + esc(p[0]) + '</span></span>';
+  });
+  return out + '</span>';
+}
+function fullWordHTML(w){ return morphemeHTML(w.parts); }
+function blankWordHTML(w){
+  return w.blank.split('..').map(esc).join('<span class="blank"></span>');
+}
+
+var SPLIT_WORDS = [
+  {full:'причудливый', parts:[['причуд','r'],['лив','s'],['ый','e']]},
+  {full:'горошина', parts:[['горош','r'],['ин','s'],['а','e']]},
+  {full:'синеватый', parts:[['син','r'],['еват','s'],['ый','e']]},
+  {full:'порывистый', parts:[['порыв','r'],['ист','s'],['ый','e']]},
+  {full:'веснушчатый', parts:[['веснуш','r'],['чат','s'],['ый','e']]},
+  {full:'милостивый', parts:[['милост','r'],['ив','s'],['ый','e']]}
+];
+
+var B3 = [
+  {blank:'миндал..вый', parts:[['миндал','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'Л — часть корня «миндаль», суффикс −ЕВ− (без ударения).'},
+  {blank:'эмал..вый', parts:[['эмал','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'эмаль: Л в корне, суффикс −ЕВ− → Е.'},
+  {blank:'фасол..вый', parts:[['фасол','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'фасоль: Л в корне, суффикс −ЕВ− → Е.'},
+  {blank:'дюрал..вый', parts:[['дюрал','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'дюраль: Л в корне, суффикс −ЕВ− → Е.'},
+  {blank:'гуттаперч..вый', parts:[['гуттаперч','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'гуттаперча: Ч в корне, суффикс −ЕВ− → Е.'},
+  {blank:'форел..вый', parts:[['форел','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'форель: Л в корне, суффикс −ЕВ− → Е.'},
+  {blank:'сирен..вый', parts:[['сирен','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'сирень: суффикс −ЕВ− без ударения → Е.'},
+  {blank:'плюш..вый', parts:[['плюш','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'плюш: суффикс −ЕВ− без ударения → Е.'},
+  {blank:'замш..вый', parts:[['замш','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'замша: суффикс −ЕВ− без ударения → Е.'},
+  {blank:'фланел..вый', parts:[['фланел','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'фланель: Л в корне, суффикс −ЕВ− → Е.'},
+  {blank:'карамел..вый', parts:[['карамел','r'],['ев','s'],['ый','e']], ans:'Е', opts:['И','Е'], note:'карамель: Л в корне, суффикс −ЕВ− → Е.'},
+  {blank:'милост..вый', parts:[['милост','r'],['ив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'исключение: милостИвый.'},
+  {blank:'юрод..вый', parts:[['юрод','r'],['ив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'исключение: юродИвый.'},
+  {blank:'крас..вый', parts:[['крас','r'],['ив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ИВ− под ударением: красИвый.'},
+  {blank:'обидч..вый', parts:[['обид','r'],['чив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ЧИВ−: Ч в суффиксе → И.'},
+  {blank:'причудл..вый', parts:[['причуд','r'],['лив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ЛИВ−: Л в суффиксе → И.'},
+  {blank:'усидч..вый', parts:[['усид','r'],['чив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ЧИВ− → И.'},
+  {blank:'заносч..вый', parts:[['занос','r'],['чив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ЧИВ− → И.'},
+  {blank:'уклонч..вый', parts:[['уклон','r'],['чив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ЧИВ− → И.'},
+  {blank:'доверч..вый', parts:[['довер','r'],['чив','s'],['ый','e']], ans:'И', opts:['И','Е'], note:'−ЧИВ− → И.'}
+];
+
+var B4 = [
+  {blank:'завед..вать', parts:[['завед','r'],['ова','s'],['ть','e']], ans:'О', opts:['О','Е','Ы','И'], note:'я заведую → суффикс −ОВА−.'},
+  {blank:'исповед..вать', parts:[['исповед','r'],['ова','s'],['ть','e']], ans:'О', opts:['О','Е','Ы','И'], note:'я исповедую → −ОВА−.'},
+  {blank:'потч..вать', parts:[['потч','r'],['ева','s'],['ть','e']], ans:'Е', opts:['О','Е','Ы','И'], note:'я потчую → −ЕВА−.'},
+  {blank:'ноч..вать', parts:[['ноч','r'],['ева','s'],['ть','e']], ans:'Е', opts:['О','Е','Ы','И'], note:'я ночую → −ЕВА−.'},
+  {blank:'корч..вать', parts:[['корч','r'],['ева','s'],['ть','e']], ans:'Е', opts:['О','Е','Ы','И'], note:'я корчую → −ЕВА−.'},
+  {blank:'разгляд..вать', parts:[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']], ans:'Ы', opts:['О','Е','Ы','И'], note:'я разглядываю → −ЫВА−.'},
+  {blank:'наста..вать', parts:[['наста','r'],['ива','s'],['ть','e']], ans:'И', opts:['О','Е','Ы','И'], note:'я настаиваю → −ИВА−.'},
+  {blank:'закруч..вать', parts:[['за','p'],['круч','r'],['ива','s'],['ть','e']], ans:'И', opts:['О','Е','Ы','И'], note:'я закручиваю → −ИВА−.'},
+  {blank:'опазд..вать', parts:[['опазд','r'],['ыва','s'],['ть','e']], ans:'Ы', opts:['О','Е','Ы','И'], note:'я опаздываю → −ЫВА−.'},
+  {blank:'затм..вать', parts:[['затм','r'],['ева','s'],['ть','e']], ans:'Е', opts:['Е','И'], note:'ударный −ВА−: затмЕвать (запомнить; ср. затмить).'},
+  {blank:'продл..вать', parts:[['продл','r'],['ева','s'],['ть','e']], ans:'Е', opts:['Е','И'], note:'ударный −ВА−: продлЕвать.'},
+  {blank:'застр..вать', parts:[['застр','r'],['ева','s'],['ть','e']], ans:'Е', opts:['Е','И'], note:'ударный −ВА−: застрЕвать.'},
+  {blank:'одол..вать', parts:[['одол','r'],['ева','s'],['ть','e']], ans:'Е', opts:['Е','И'], note:'ударный −ВА−: одолЕвать.'},
+  {blank:'кле..л', parts:[['кле','r'],['и','s'],['л','s']], ans:'И', opts:['Е','И','Я'], note:'клеить → клеил: гласная инфинитива сохраняется.'},
+  {blank:'ла..л', parts:[['ла','r'],['я','s'],['л','s']], ans:'Я', opts:['А','И','Я'], note:'лаять → лаял: гласная инфинитива сохраняется.'}
+];
+
+var B5 = [
+  {blank:'виш..нка', parts:[['виш','r'],['енк','s'],['а','e']], ans:'Е', opts:['Е','И'], note:'вишня → вишенка (−ЕНК−).'},
+  {blank:'солом..нка', parts:[['солом','r'],['инк','s'],['а','e']], ans:'И', opts:['Е','И'], note:'соломина → соломинка (−ИНК−).'},
+  {blank:'француж..нка', parts:[['француж','r'],['енк','s'],['а','e']], ans:'Е', opts:['Е','И'], note:'француженка — запомнить (−ЕНК−).'},
+  {blank:'жемчуж..нка', parts:[['жемчуж','r'],['инк','s'],['а','e']], ans:'И', opts:['Е','И'], note:'жемчужина → жемчужинка (−ИНК−).'},
+  {blank:'владел..ц', parts:[['влад','r'],['ел','s'],['ец','s']], ans:'Е', opts:['Е','И'], note:'м.р. → −ЕЦ−.'},
+  {blank:'владел..ца', parts:[['влад','r'],['ел','s'],['иц','s'],['а','e']], ans:'И', opts:['Е','И'], note:'ж.р. → −ИЦ−.'},
+  {blank:'письм..цо', parts:[['письм','r'],['ец','s'],['о','e']], ans:'Е', opts:['Е','И'], note:'ср.р., ударное окончание → −ЕЦ−.'},
+  {blank:'кресл..це', parts:[['кресл','r'],['иц','s'],['е','e']], ans:'И', opts:['Е','И'], note:'ср.р., безударное окончание → −ИЦ−.'},
+  {blank:'ореш..к', parts:[['ореш','r'],['ек','s']], ans:'Е', opts:['Е','И'], note:'орешек → орешка: гласная выпадает → −ЕК−.'},
+  {blank:'ключ..к', parts:[['ключ','r'],['ик','s']], ans:'И', opts:['Е','И'], note:'ключик → ключика: гласная остаётся → −ИК−.'},
+  {blank:'ноч..вка', parts:[['ноч','r'],['ёвк','s'],['а','e']], ans:'Ё', opts:['Ё','О'], note:'от глагола ночевать → Ё.'},
+  {blank:'парч..вый', parts:[['парч','r'],['ов','s'],['ый','e']], ans:'О', opts:['О','Е'], note:'после шипящей под ударением → О.'},
+  {blank:'глянц..вый', parts:[['глянц','r'],['ев','s'],['ый','e']], ans:'Е', opts:['Е','О'], note:'после Ц без ударения → Е.'},
+  {blank:'досух..', parts:[['до','p'],['сух','r'],['а','s']], ans:'А', opts:['А','О'], note:'приставка до− → −А.'},
+  {blank:'влев..', parts:[['в','p'],['лев','r'],['о','s']], ans:'О', opts:['О','А'], note:'приставка в− → −О.'}
+];
+
+var IMM_INSTR = 'Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера строк — только те, где буква стоит в НЕИЗМЕНЯЕМОМ суффиксе.';
+var STD_INSTR = 'Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.';
+
+var TASKS = [
+  { id:'b2-1', block:2, title:'КИМ · неизменяемые суффиксы · № 1', instruction:IMM_INSTR, answer:'134', rows:[
+    { words:[ W('горош..на',[['горош','r'],['ин','s'],['а','e']]), W('солом..нка',[['солом','r'],['инк','s'],['а','e']]) ],
+      explain:'горошИна (−ИН−), соломИнка (−ИНК−): И + И, суффиксы неизменяемые → подходит.' },
+    { words:[ W('ноч..вать',[['ноч','r'],['ева','s'],['ть','e']]), W('корч..вать',[['корч','r'],['ева','s'],['ть','e']]) ],
+      explain:'ночЕвать, корчЕвать: Е + Е, но суффикс −ЕВА− изменяемый (ночую, корчую) → не подходит.' },
+    { words:[ W('обидч..вый',[['обид','r'],['чив','s'],['ый','e']]), W('причудл..вый',[['причуд','r'],['лив','s'],['ый','e']]) ],
+      explain:'обидчИвый (−ЧИВ−), причудлИвый (−ЛИВ−): И + И → подходит.' },
+    { words:[ W('син..ватый',[['син','r'],['еват','s'],['ый','e']]), W('ноздр..ватый',[['ноздр','r'],['еват','s'],['ый','e']]) ],
+      explain:'синЕватый, ноздрЕватый: Е + Е, −ЕВАТ− неизменяемый → подходит.' },
+    { words:[ W('дощ..тый',[['дощ','r'],['ат','s'],['ый','e']]), W('порыв..стый',[['порыв','r'],['ист','s'],['ый','e']]) ],
+      explain:'дощАтый (А), порывИстый (И): буквы разные → не подходит.' }
+  ]},
+  { id:'b2-2', block:2, title:'КИМ · неизменяемые суффиксы · № 2', instruction:IMM_INSTR, answer:'135', rows:[
+    { words:[ W('нов..зна',[['нов','r'],['изн','s'],['а','e']]), W('крив..зна',[['крив','r'],['изн','s'],['а','e']]) ],
+      explain:'новИзна, кривИзна: И + И, −ИЗН− неизменяемый → подходит.' },
+    { words:[ W('заносч..вый',[['занос','r'],['чив','s'],['ый','e']]), W('разгляд..вать',[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']]) ],
+      explain:'заносчИвый (И), разглядЫвать (Ы): буквы разные → не подходит.' },
+    { words:[ W('порыв..стый',[['порыв','r'],['ист','s'],['ый','e']]), W('ухват..стый',[['ухват','r'],['ист','s'],['ый','e']]) ],
+      explain:'порывИстый, ухватИстый: И + И, −ИСТ− неизменяемый → подходит.' },
+    { words:[ W('завед..вать',[['завед','r'],['ова','s'],['ть','e']]), W('исповед..вать',[['исповед','r'],['ова','s'],['ть','e']]) ],
+      explain:'заведОвать, исповедОвать: О + О, но −ОВА− изменяемый → не подходит.' },
+    { words:[ W('брусч..тый',[['брус','r'],['чат','s'],['ый','e']]), W('решётч..тый',[['решёт','r'],['чат','s'],['ый','e']]) ],
+      explain:'брусчАтый, решётчАтый: А + А, −ЧАТ− неизменяемый → подходит.' }
+  ]},
+  { id:'b2-3', block:2, title:'КИМ · неизменяемые суффиксы · № 3', instruction:IMM_INSTR, answer:'234', rows:[
+    { words:[ W('сирен..вый',[['сирен','r'],['ев','s'],['ый','e']]), W('плюш..вый',[['плюш','r'],['ев','s'],['ый','e']]) ],
+      explain:'сиренЕвый, плюшЕвый: Е + Е, но суффикс −ЕВ− зависит от ударения, не −ЕВАТ− → не подходит.' },
+    { words:[ W('ступенч..тый',[['ступен','r'],['чат','s'],['ый','e']]), W('веснушч..тый',[['веснуш','r'],['чат','s'],['ый','e']]) ],
+      explain:'ступенчАтый, веснушчАтый: А + А, −ЧАТ− неизменяемый → подходит.' },
+    { words:[ W('заботл..вый',[['забот','r'],['лив','s'],['ый','e']]), W('доверч..вый',[['довер','r'],['чив','s'],['ый','e']]) ],
+      explain:'заботлИвый, доверчИвый: И + И → подходит.' },
+    { words:[ W('бел..зна',[['бел','r'],['изн','s'],['а','e']]), W('желт..зна',[['желт','r'],['изн','s'],['а','e']]) ],
+      explain:'белИзна, желтИзна: И + И, −ИЗН− неизменяемый → подходит.' },
+    { words:[ W('танц..вать',[['танц','r'],['ева','s'],['ть','e']]), W('ноч..вать',[['ноч','r'],['ева','s'],['ть','e']]) ],
+      explain:'танцЕвать, ночЕвать: Е + Е, но −ЕВА− изменяемый → не подходит.' }
+  ]},
+  { id:'b4-1', block:4, title:'КИМ · сборка · № 1', instruction:STD_INSTR, answer:'124', rows:[
+    { words:[ W('затм..вать',[['затм','r'],['ева','s'],['ть','e']]), W('продл..вать',[['продл','r'],['ева','s'],['ть','e']]) ],
+      explain:'затмЕвать, продлЕвать: Е + Е, ловушки с ударным −ВА− → подходит.' },
+    { words:[ W('миндал..вый',[['миндал','r'],['ев','s'],['ый','e']]), W('эмал..вый',[['эмал','r'],['ев','s'],['ый','e']]) ],
+      explain:'миндалЕвый, эмалЕвый: Е + Е; Л — часть корня → подходит.' },
+    { words:[ W('завед..вать',[['завед','r'],['ова','s'],['ть','e']]), W('разгляд..вать',[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']]) ],
+      explain:'заведОвать (О), разглядЫвать (Ы): буквы разные → не подходит.' },
+    { words:[ W('дощ..тый',[['дощ','r'],['ат','s'],['ый','e']]), W('ступенч..тый',[['ступен','r'],['чат','s'],['ый','e']]) ],
+      explain:'дощАтый, ступенчАтый: А + А → подходит.' },
+    { words:[ W('кле..л',[['кле','r'],['и','s'],['л','s']]), W('та..л',[['та','r'],['я','s'],['л','s']]) ],
+      explain:'клеИл (И), таЯл (Я): буквы разные → не подходит.' }
+  ]},
+  { id:'b4-2', block:4, title:'КИМ · сборка · № 2', instruction:STD_INSTR, answer:'235', rows:[
+    { words:[ W('завед..вать',[['завед','r'],['ова','s'],['ть','e']]), W('разгляд..вать',[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']]) ],
+      explain:'заведОвать (О), разглядЫвать (Ы): буквы разные → не подходит.' },
+    { words:[ W('причудл..вый',[['причуд','r'],['лив','s'],['ый','e']]), W('обидч..вый',[['обид','r'],['чив','s'],['ый','e']]) ],
+      explain:'причудлИвый, обидчИвый: И + И → подходит.' },
+    { words:[ W('сирен..вый',[['сирен','r'],['ев','s'],['ый','e']]), W('эмал..вый',[['эмал','r'],['ев','s'],['ый','e']]) ],
+      explain:'сиренЕвый, эмалЕвый: Е + Е → подходит.' },
+    { words:[ W('ноч..вать',[['ноч','r'],['ева','s'],['ть','e']]), W('наста..вать',[['наста','r'],['ива','s'],['ть','e']]) ],
+      explain:'ночЕвать (Е), настаИвать (И): буквы разные → не подходит.' },
+    { words:[ W('горош..на',[['горош','r'],['ин','s'],['а','e']]), W('жемчуж..нка',[['жемчуж','r'],['инк','s'],['а','e']]) ],
+      explain:'горошИна, жемчужИнка: И + И → подходит.' }
+  ]},
+  { id:'c-1', block:6, title:'Боевой КИМ · № 1', instruction:STD_INSTR, answer:'124', rows:[
+    { words:[ W('камыш..вый',[['камыш','r'],['ов','s'],['ый','e']]), W('парч..вый',[['парч','r'],['ов','s'],['ый','e']]) ],
+      explain:'камышОвый, парчОвый: О + О (после шипящих под ударением) → подходит.' },
+    { words:[ W('застр..вать',[['застр','r'],['ева','s'],['ть','e']]), W('увещ..вать',[['увещ','r'],['ева','s'],['ть','e']]) ],
+      explain:'застрЕвать, увещЕвать: Е + Е, ударный −ВА− → подходит.' },
+    { words:[ W('виш..нка',[['виш','r'],['енк','s'],['а','e']]), W('солом..нка',[['солом','r'],['инк','s'],['а','e']]) ],
+      explain:'вишЕнка (Е), соломИнка (И): буквы разные → не подходит.' },
+    { words:[ W('миндал..вый',[['миндал','r'],['ев','s'],['ый','e']]), W('гуттаперч..вый',[['гуттаперч','r'],['ев','s'],['ый','e']]) ],
+      explain:'миндалЕвый, гуттаперчЕвый: Е + Е; Л/Ч в корне → подходит.' },
+    { words:[ W('кле..л',[['кле','r'],['и','s'],['л','s']]), W('ла..л',[['ла','r'],['я','s'],['л','s']]) ],
+      explain:'клеИл (И), лаЯл (Я): буквы разные → не подходит.' }
+  ]},
+  { id:'c-2', block:6, title:'Боевой КИМ · № 2', instruction:STD_INSTR, answer:'145', rows:[
+    { words:[ W('письм..цо',[['письм','r'],['ец','s'],['о','e']]), W('ружь..цо',[['ружь','r'],['ец','s'],['о','e']]) ],
+      explain:'письмЕцо, ружьЕцо: Е + Е (ударное окончание, ср.р.) → подходит.' },
+    { words:[ W('виш..нка',[['виш','r'],['енк','s'],['а','e']]), W('солом..нка',[['солом','r'],['инк','s'],['а','e']]) ],
+      explain:'вишЕнка (Е), соломИнка (И): буквы разные → не подходит.' },
+    { words:[ W('затм..вать',[['затм','r'],['ева','s'],['ть','e']]), W('разгляд..вать',[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']]) ],
+      explain:'затмЕвать (Е), разглядЫвать (Ы): буквы разные → не подходит.' },
+    { words:[ W('кресл..це',[['кресл','r'],['иц','s'],['е','e']]), W('плать..це',[['плать','r'],['иц','s'],['е','e']]) ],
+      explain:'креслИце, платьИце: И + И (безударное окончание, ср.р.) → подходит.' },
+    { words:[ W('ноч..вка',[['ноч','r'],['ёвк','s'],['а','e']]), W('туш..нка',[['туш','r'],['ёнк','s'],['а','e']]) ],
+      explain:'ночЁвка, тушЁнка: Ё + Ё (отглагольные существительные) → подходит.' }
+  ]},
+  { id:'c-3', block:6, title:'Боевой КИМ · № 3', instruction:STD_INSTR, answer:'235', rows:[
+    { words:[ W('ключ..к',[['ключ','r'],['ик','s']]), W('ореш..к',[['ореш','r'],['ек','s']]) ],
+      explain:'ключИк (И), орешЕк (Е): буквы разные → не подходит.' },
+    { words:[ W('камыш..вый',[['камыш','r'],['ов','s'],['ый','e']]), W('холщ..вый',[['холщ','r'],['ов','s'],['ый','e']]) ],
+      explain:'камышОвый, холщОвый: О + О → подходит.' },
+    { words:[ W('причудл..вый',[['причуд','r'],['лив','s'],['ый','e']]), W('милост..вый',[['милост','r'],['ив','s'],['ый','e']]) ],
+      explain:'причудлИвый (И), милостИвый (И, исключение) → подходит.' },
+    { words:[ W('досух..',[['до','p'],['сух','r'],['а','s']]), W('влев..',[['в','p'],['лев','r'],['о','s']]) ],
+      explain:'досухА (А), влевО (О): буквы разные → не подходит.' },
+    { words:[ W('обур..вать',[['обур','r'],['ева','s'],['ть','e']]), W('одол..вать',[['одол','r'],['ева','s'],['ть','e']]) ],
+      explain:'обурЕвать, одолЕвать: Е + Е → подходит.' }
+  ]},
+  { id:'c-4', block:6, title:'Боевой КИМ · № 4', instruction:STD_INSTR, answer:'135', rows:[
+    { words:[ W('заносч..вый',[['занос','r'],['чив','s'],['ый','e']]), W('причудл..вый',[['причуд','r'],['лив','s'],['ый','e']]) ],
+      explain:'заносчИвый, причудлИвый: И + И → подходит.' },
+    { words:[ W('завед..вать',[['завед','r'],['ова','s'],['ть','e']]), W('разгляд..вать',[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']]) ],
+      explain:'заведОвать (О), разглядЫвать (Ы): буквы разные → не подходит.' },
+    { words:[ W('продл..вать',[['продл','r'],['ева','s'],['ть','e']]), W('затм..вать',[['затм','r'],['ева','s'],['ть','e']]) ],
+      explain:'продлЕвать, затмЕвать: Е + Е → подходит.' },
+    { words:[ W('горош..на',[['горош','r'],['ин','s'],['а','e']]), W('виш..нка',[['виш','r'],['енк','s'],['а','e']]) ],
+      explain:'горошИна (И), вишЕнка (Е): буквы разные → не подходит.' },
+    { words:[ W('ситц..вый',[['ситц','r'],['ев','s'],['ый','e']]), W('глянц..вый',[['глянц','r'],['ев','s'],['ый','e']]) ],
+      explain:'ситцЕвый, глянцЕвый: Е + Е (после Ц без ударения) → подходит.' }
+  ]},
+  { id:'c-5', block:6, title:'Боевой КИМ · № 5', instruction:STD_INSTR, answer:'234', rows:[
+    { words:[ W('солом..нка',[['солом','r'],['инк','s'],['а','e']]), W('виш..нка',[['виш','r'],['енк','s'],['а','e']]) ],
+      explain:'соломИнка (И), вишЕнка (Е): буквы разные → не подходит.' },
+    { words:[ W('ноч..вать',[['ноч','r'],['ева','s'],['ть','e']]), W('потч..вать',[['потч','r'],['ева','s'],['ть','e']]) ],
+      explain:'ночЕвать, потчЕвать: Е + Е → подходит.' },
+    { words:[ W('миндал..вый',[['миндал','r'],['ев','s'],['ый','e']]), W('фасол..вый',[['фасол','r'],['ев','s'],['ый','e']]) ],
+      explain:'миндалЕвый, фасолЕвый: Е + Е → подходит.' },
+    { words:[ W('ла..л',[['ла','r'],['я','s'],['л','s']]), W('се..л',[['се','r'],['я','s'],['л','s']]) ],
+      explain:'лаЯл, сеЯл: Я + Я → подходит.' },
+    { words:[ W('затм..вать',[['затм','r'],['ева','s'],['ть','e']]), W('разгляд..вать',[['раз','p'],['гляд','r'],['ыва','s'],['ть','e']]) ],
+      explain:'затмЕвать (Е), разглядЫвать (Ы): буквы разные → не подходит.' }
+  ]}
+];
+
+var STATE = { results: {} };
+var splitItems = [];
+
+/* ================= SPLIT ================= */
+function makeSplitItem(w){
+  var div = document.createElement('div');
+  div.className = 'split-item';
+  var html = '<div class="split-word">';
+  for (var j = 0; j < w.full.length; j++){
+    html += '<span class="sl" data-j="' + j + '">' + esc(w.full[j]) + '</span>';
+    if (j < w.full.length - 1) html += '<span class="cut" data-pos="' + (j + 1) + '"></span>';
+  }
+  html += '</div><div class="split-msg"></div>';
+  div.innerHTML = html;
+  div.querySelectorAll('.cut').forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('on'); });
+  });
+  return div;
+}
+
+function renderSplit(){
+  var box = document.getElementById('splitList');
+  box.innerHTML = '';
+  splitItems = [];
+  SPLIT_WORDS.forEach(function(w){
+    var el = makeSplitItem(w);
+    box.appendChild(el);
+    splitItems.push(el);
+  });
+}
+
+function splitCheck(){
+  SPLIT_WORDS.forEach(function(w, i){
+    var item = splitItems[i];
+    if (!item.querySelector('.cut')) return;
+    var cuts = Array.prototype.map.call(item.querySelectorAll('.cut.on'), function(c){ return +c.dataset.pos; }).sort(function(a,b){ return a - b; });
+    var expected = [];
+    var acc = 0;
+    w.parts.forEach(function(p, idx){ acc += p[0].length; if (idx < w.parts.length - 1) expected.push(acc); });
+    var ok = cuts.length === expected.length && cuts.every(function(v,k){ return v === expected[k]; });
+    item.querySelector('.split-word').innerHTML = morphemeHTML(w.parts);
+    var msg = item.querySelector('.split-msg');
+    var seg = w.parts.map(function(p){ return p[0]; }).join(' | ');
+    if (ok){ msg.className = 'split-msg good'; msg.textContent = 'Верно! ' + seg; }
+    else { msg.className = 'split-msg bad'; msg.textContent = 'Почти. Правильно: ' + seg; }
+  });
+}
+
+function splitReset(){
+  splitItems.forEach(function(item, i){
+    var fresh = makeSplitItem(SPLIT_WORDS[i]);
+    item.parentNode.replaceChild(fresh, item);
+    splitItems[i] = fresh;
+  });
+}
+
+/* ================= DRILL ================= */
+function mountDrill(rootId, items){
+  var root = document.getElementById(rootId);
+  var st = { i:0, right:0, answered:false, done:false };
+  var nextBtn = root.querySelector('.drill-next button');
+
+  function draw(){
+    if (st.i >= items.length){
+      st.done = true; st.answered = true;
+      root.querySelector('.drill-count').textContent = 'Готово';
+      root.querySelector('.drill-word').innerHTML = '<span class="drill-final">' + st.right + ' из ' + items.length + '</span>';
+      root.querySelector('.drill-opts').innerHTML = '';
+      root.querySelector('.drill-note').textContent = st.right === items.length ? 'Идеально: все ловушки пройдены.' : 'Где ошибся — пройди ещё раз.';
+      nextBtn.textContent = 'Ещё раз ↺';
+      nextBtn.style.visibility = 'visible';
+      return;
+    }
+    st.done = false; st.answered = false;
+    var it = items[st.i];
+    root.querySelector('.drill-count').textContent = (st.i + 1) + ' / ' + items.length;
+    root.querySelector('.drill-word').innerHTML = blankWordHTML(it);
+    var opts = root.querySelector('.drill-opts');
+    opts.innerHTML = it.opts.map(function(o){ return '<button type="button" class="optbtn">' + o + '</button>'; }).join('');
+    Array.prototype.forEach.call(opts.querySelectorAll('.optbtn'), function(b){
+      b.addEventListener('click', function(){ answer(b.textContent); });
+    });
+    var note = root.querySelector('.drill-note');
+    note.textContent = ''; note.className = 'drill-note';
+    nextBtn.textContent = 'Дальше →';
+    nextBtn.style.visibility = 'hidden';
+  }
+
+  function answer(chosen){
+    if (st.answered || st.done) return;
+    st.answered = true;
+    var it = items[st.i];
+    var ok = chosen === it.ans;
+    if (ok) st.right++;
+    root.querySelector('.drill-word').innerHTML = fullWordHTML(it);
+    var note = root.querySelector('.drill-note');
+    note.className = 'drill-note ' + (ok ? 'good' : 'bad');
+    note.innerHTML = (ok ? '<b>Верно!</b> ' : '<b>Верный ответ: ' + it.ans + '.</b> ') + (it.note || '');
+    Array.prototype.forEach.call(root.querySelectorAll('.optbtn'), function(b){
+      b.disabled = true;
+      if (b.textContent === it.ans) b.classList.add('right');
+      if (b.textContent === chosen && !ok) b.classList.add('wrong');
+    });
+    nextBtn.textContent = (st.i === items.length - 1) ? 'Итог →' : 'Дальше →';
+    nextBtn.style.visibility = 'visible';
+  }
+
+  nextBtn.addEventListener('click', function(){
+    if (st.done){ st.i = 0; st.right = 0; draw(); return; }
+    if (!st.answered) return;
+    st.i++; draw();
+  });
+
+  draw();
+}
+
+/* ================= TASKS ================= */
+function taskHTML(t){
+  var rows = t.rows.map(function(r, i){
+    return '<div class="row" data-row="' + (i + 1) + '">' +
+      '<span class="rnum">' + (i + 1) + '</span>' +
+      '<span class="rwords">' + blankWordHTML(r.words[0]) + ' <span class="dot">·</span> ' + blankWordHTML(r.words[1]) + '</span>' +
+      '<span class="verdict"></span>' +
+      '<div class="rexp">' + r.explain + '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="task" data-id="' + t.id + '">' +
+    '<div class="task-top"><span class="task-label">' + esc(t.title) + '</span></div>' +
+    '<div class="task-instr">' + esc(t.instruction) + '</div>' +
+    '<div class="task-rows">' + rows + '</div>' +
+    '<div class="task-actions">' +
+      '<label class="anslabel">Ответ: <input class="ansinput" type="text" inputmode="numeric" autocomplete="off" placeholder="например 135" maxlength="5"></label>' +
+      '<button type="button" class="btn check">Проверить</button>' +
+      '<button type="button" class="btn ghost reset">Сброс</button>' +
+      '<span class="tmsg"></span>' +
+    '</div>' +
+  '</div>';
+}
+
+function updateCombatScore(){
+  var ids = TASKS.filter(function(t){ return t.block === 6; }).map(function(t){ return t.id; });
+  var n = 0;
+  ids.forEach(function(id){ if (STATE.results[id] && STATE.results[id].ok) n++; });
+  document.getElementById('topScore').textContent = 'Боевой КИМ: ' + n + ' / ' + ids.length;
+}
+
+function attachTask(el, t){
+  var input = el.querySelector('.ansinput');
+  var msg = el.querySelector('.tmsg');
+
+  el.querySelector('.check').addEventListener('click', function(){
+    var raw = input.value.replace(/[^0-9]/g, '');
+    if (!raw){ msg.textContent = 'Впиши номера строк, например 135'; msg.className = 'tmsg bad'; return; }
+    var arr = [];
+    raw.split('').forEach(function(ch){ var n = +ch; if (n >= 1 && n <= 5 && arr.indexOf(n) < 0) arr.push(n); });
+    arr.sort(function(a,b){ return a - b; });
+    var chosen = arr.join('');
+    var correct = t.answer;
+    var ok = chosen === correct;
+    el.classList.add('checked');
+    Array.prototype.forEach.call(el.querySelectorAll('.row'), function(rowEl, i){
+      var n = i + 1;
+      var should = correct.indexOf(String(n)) >= 0;
+      var picked = chosen.indexOf(String(n)) >= 0;
+      rowEl.classList.remove('ok','missed','extra','skip');
+      var v = rowEl.querySelector('.verdict');
+      if (should && picked){ rowEl.classList.add('ok'); v.textContent = 'подходит'; }
+      else if (should && !picked){ rowEl.classList.add('missed'); v.textContent = 'пропущено'; }
+      else if (!should && picked){ rowEl.classList.add('extra'); v.textContent = 'лишнее'; }
+      else { rowEl.classList.add('skip'); v.textContent = '—'; }
+      var r = t.rows[i];
+      rowEl.querySelector('.rwords').innerHTML = fullWordHTML(r.words[0]) + ' <span class="dot">·</span> ' + fullWordHTML(r.words[1]);
+    });
+    if (ok){ msg.className = 'tmsg good'; msg.textContent = 'Верно! Ответ: ' + correct.split('').join(', '); }
+    else { msg.className = 'tmsg bad'; msg.textContent = 'Правильный ответ: ' + correct.split('').join(', '); }
+    if (t.block === 6){ STATE.results[t.id] = { ok: ok, chosen: chosen }; updateCombatScore(); }
+  });
+
+  el.querySelector('.reset').addEventListener('click', function(){
+    el.classList.remove('checked');
+    input.value = '';
+    msg.textContent = ''; msg.className = 'tmsg';
+    Array.prototype.forEach.call(el.querySelectorAll('.row'), function(rowEl, i){
+      rowEl.className = 'row';
+      var r = t.rows[i];
+      rowEl.querySelector('.rwords').innerHTML = blankWordHTML(r.words[0]) + ' <span class="dot">·</span> ' + blankWordHTML(r.words[1]);
+      rowEl.querySelector('.verdict').textContent = '';
+    });
+    if (t.block === 6){ delete STATE.results[t.id]; updateCombatScore(); }
+  });
+
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') el.querySelector('.check').click();
+  });
+}
+
+function mountTasks(containerId, list){
+  var c = document.getElementById(containerId);
+  list.forEach(function(t){
+    var div = document.createElement('div');
+    div.innerHTML = taskHTML(t);
+    var el = div.firstElementChild;
+    c.appendChild(el);
+    attachTask(el, t);
+  });
+}
+
+function showMistakes(){
+  var panel = document.getElementById('mistakePanel');
+  panel.innerHTML = '';
+  var anyChecked = false, anyMistake = false;
+  TASKS.forEach(function(t){
+    if (t.block !== 6) return;
+    if (!STATE.results[t.id]) return;
+    anyChecked = true;
+    var res = STATE.results[t.id];
+    if (res.ok) return;
+    t.rows.forEach(function(r, i){
+      var n = i + 1;
+      var should = t.answer.indexOf(String(n)) >= 0;
+      var picked = res.chosen.indexOf(String(n)) >= 0;
+      if (should === picked) return;
+      anyMistake = true;
+      var d = document.createElement('div');
+      d.className = 'miss-item';
+      d.innerHTML = '<div class="miss-title">' + esc(t.title) + ' · строка ' + n + '</div>' +
+        '<div class="miss-words">' + fullWordHTML(r.words[0]) + ' <span class="dot">·</span> ' + fullWordHTML(r.words[1]) + '</div>' +
+        '<div class="miss-exp">' + r.explain + '</div>';
+      panel.appendChild(d);
+    });
+  });
+  if (!anyChecked){ panel.innerHTML = '<p class="tiny">Сначала проверь хотя бы один КИМ.</p>'; return; }
+  if (!anyMistake){ panel.innerHTML = '<p class="tiny">Ошибок нет — чисто!</p>'; }
+}
+
+/* ================= THEMES ================= */
+var themeBtns = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+function setTheme(name){
+  var allowed = ['parchment','sage','ishtar'];
+  if (allowed.indexOf(name) < 0) name = 'parchment';
+  document.documentElement.setAttribute('data-theme', name);
+  themeBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.theme === name); });
+  try { localStorage.setItem('ege11-theme', name); } catch(e){}
+}
+themeBtns.forEach(function(b){
+  b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+});
+var savedTheme = null;
+try { savedTheme = localStorage.getItem('ege11-theme'); } catch(e){}
+setTheme(savedTheme || 'parchment');
+
+/* ================= SCROLL SPY ================= */
+var stepEls = Array.prototype.slice.call(document.querySelectorAll('.step'));
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+function updateSpy(){
+  var y = 140;
+  var cur = 1;
+  stepEls.forEach(function(s){
+    var top = s.getBoundingClientRect().top;
+    if (top <= y) cur = +s.dataset.step;
+  });
+  if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2)) {
+    cur = stepEls.length;
+  }
+  tabs.forEach(function(b){ b.classList.toggle('active', +b.dataset.step === cur); });
+}
+tabs.forEach(function(b){
+  b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.toggle('active', x === b); });
+  });
+});
+window.addEventListener('scroll', updateSpy, {passive:true});
+window.addEventListener('resize', updateSpy);
+
+/* ================= INIT ================= */
+document.querySelectorAll('.ex[data-parts]').forEach(function(el){
+  var parts = el.dataset.parts.split(',').map(function(s){
+    var a = s.split(':');
+    return [a[0], a[1]];
+  });
+  el.innerHTML = morphemeHTML(parts);
+});
+
+renderSplit();
+document.getElementById('splitCheck').addEventListener('click', splitCheck);
+document.getElementById('splitReset').addEventListener('click', splitReset);
+
+mountDrill('drill3', B3);
+mountDrill('drill4', B4);
+mountDrill('drill5', B5);
+
+mountTasks('block2Tasks', TASKS.filter(function(t){ return t.block === 2; }));
+mountTasks('block4Tasks', TASKS.filter(function(t){ return t.block === 4; }));
+mountTasks('block6Tasks', TASKS.filter(function(t){ return t.block === 6; }));
+
+document.getElementById('mistakesBtn').addEventListener('click', showMistakes);
+updateCombatScore();
+updateSpy();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="parchment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 19 ЕГЭ · знаки препинания в сложноподчинённом предложении</title>
+<style>
+:root{
+  --bg:#EFE8D8; --card:#E2D7C1; --field:#EAE0CC; --ink:#1E293B; --accent:#B87324;
+  --suf:#B91C1C; --main:#1D4ED8; --muted:#6B6355;
+  --line:rgba(30,41,59,.18); --soft:rgba(30,41,59,.08);
+  --good:#2E6B4F; --bar:rgba(239,232,216,.94);
+  --shadow:0 6px 18px rgba(30,41,59,.08);
+  --okbg:rgba(46,107,79,.08); --missbg:rgba(184,115,36,.08); --extrabg:rgba(185,28,28,.08);
+}
+html[data-theme="ishtar"]{
+  --bg:#0F172A; --card:#182338; --field:#0F172A; --ink:#EFECE6; --accent:#DDA036;
+  --suf:#F87171; --main:#60A5FA; --muted:#A9B4C6;
+  --line:rgba(239,236,230,.18); --soft:rgba(239,236,230,.08);
+  --good:#7AD9A0; --bar:rgba(15,23,42,.94);
+  --shadow:0 10px 24px rgba(0,0,0,.35);
+  --okbg:rgba(122,217,160,.10); --missbg:rgba(221,160,54,.10); --extrabg:rgba(248,113,113,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; padding:0 0 48px 0; background:var(--bg); color:var(--ink);
+  font-family:Georgia,'PT Serif','Times New Roman',serif; font-size:19px; line-height:1.5;}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 34px 8px; flex-wrap:wrap;}
+.brand{font-size:12px; letter-spacing:.22em; font-family:'Helvetica Neue',Arial,sans-serif; font-weight:600; color:var(--ink);}
+.brand span{color:var(--accent);}
+.topright{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.score{font-size:13px; letter-spacing:.12em; font-family:'Helvetica Neue',Arial,sans-serif; border:1px solid var(--accent); padding:6px 12px; color:var(--accent); background:var(--soft);}
+.themes{display:flex; gap:4px; background:var(--soft); padding:3px; border-radius:3px;}
+.theme-btn{font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid transparent; background:transparent; color:var(--muted); padding:6px 10px; cursor:pointer; border-radius:2px;}
+.theme-btn:hover{color:var(--ink);}
+.theme-btn.active{background:var(--card); color:var(--ink); border-color:var(--line);}
+.tabs{display:flex; gap:4px; flex-wrap:wrap; padding:10px 34px; position:sticky; top:0; z-index:50;
+  background:var(--bar); border-bottom:1px solid var(--line); backdrop-filter:blur(6px);}
+.tab{border:none; background:transparent; font:inherit; font-size:15px; padding:9px 14px; color:var(--muted);
+  cursor:pointer; border-radius:2px; text-decoration:none;}
+.tab:hover{color:var(--ink);}
+.tab.active{background:var(--ink); color:var(--bg);}
+main{padding:24px 34px 40px; max-width:1500px; margin:0 auto;}
+.step{display:block; scroll-margin-top:72px;}
+.step + .step{margin-top:36px; padding-top:30px; border-top:1px dashed var(--line);}
+.step-head{display:flex; align-items:baseline; gap:16px; margin-bottom:14px; flex-wrap:wrap;}
+.kicker{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-family:'Helvetica Neue',Arial,sans-serif; margin:0;}
+.step h2{font-size:clamp(28px,3.4vw,48px); line-height:1.1; margin:0; color:var(--ink);}
+.two-col{display:grid; grid-template-columns:minmax(300px,.95fr) minmax(0,1.35fr); gap:20px; align-items:start;}
+@media (max-width:1020px){.two-col{grid-template-columns:1fr;}}
+.card{background:var(--card); border:1px solid var(--line); padding:20px 24px; border-radius:4px; box-shadow:var(--shadow);}
+.card h3{margin:0 0 10px; font-size:22px; line-height:1.2; color:var(--ink);}
+.card p{margin:0 0 10px;}
+.tiny{font-size:15px; color:var(--muted); line-height:1.45;}
+.alg{counter-reset:alg; margin:8px 0 0; padding:0; list-style:none;}
+.alg li{position:relative; padding:8px 0 8px 46px; border-top:1px dashed var(--line);}
+.alg li::before{counter-increment:alg; content:counter(alg); position:absolute; left:0; top:8px; width:30px; height:30px;
+  border:1px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--accent);}
+.warn{border-left:4px solid var(--suf); background:var(--soft); padding:12px 16px; margin:12px 0; font-size:18px; color:var(--ink);}
+.btn{font:inherit; cursor:pointer; border:1px solid var(--ink); background:var(--ink); color:var(--bg); padding:10px 22px; border-radius:2px;}
+.btn.ghost{background:transparent; color:var(--ink);}
+.btn:hover{opacity:.88;}
+.actions{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;}
+.good{color:var(--good);} .bad{color:var(--suf);}
+
+/* ==== синтаксический разбор ==== */
+.sent-text{font-size:22px; line-height:1.75; color:var(--ink); word-wrap:break-word;}
+.sent-text.syn{line-height:2.1;}
+.br{font-weight:900; font-size:1.14em; line-height:1; padding:0 .03em;}
+.br-main{color:var(--main);}
+.br-sub{color:var(--suf);}
+.conj{color:var(--accent); font-weight:800; font-style:normal;}
+.subj{border-bottom:2px solid currentColor; padding-bottom:1px;}
+.pred{border-bottom:3px double currentColor; padding-bottom:1px;}
+.legend{font-size:15px; line-height:1.5; margin:10px 0 6px; padding:10px 14px; border:1px dashed var(--line); background:var(--field); border-radius:3px;}
+.legend div{padding:2px 0;}
+.ex{font-size:24px; margin:4px 0;}
+.syn-ex{font-size:19px; line-height:2.1; margin:8px 0;}
+.instr-line{font-size:15px; color:var(--muted); margin:0 0 12px; font-style:italic;}
+
+/* ==== позиции-цифры ==== */
+.pos{display:inline-flex; align-items:center; justify-content:center; min-width:1.55em; height:1.55em; padding:0 .28em;
+  margin:0 .22em; vertical-align:middle; border:1px solid var(--accent); border-radius:999px;
+  font-family:'Helvetica Neue',Arial,sans-serif; font-size:.58em; font-weight:700; line-height:1;
+  color:var(--accent); background:var(--field);}
+.pos.pick{cursor:pointer; transition:background .15s, color .15s;}
+.pos.pick:hover{background:var(--accent); color:#fff;}
+.pos.pick.on{background:var(--suf); border-color:var(--suf); color:#fff;}
+
+/* ==== карточка задания ==== */
+.task{background:var(--card); border:1px solid var(--line); padding:18px 22px; margin-bottom:18px; border-radius:4px; box-shadow:var(--shadow);}
+.task-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.task-label{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-family:Arial,sans-serif;}
+.task-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding-top:12px;}
+.anslabel{font-size:16px; color:var(--ink);}
+.ansinput{font:inherit; font-size:22px; width:150px; padding:6px 10px; border:1px solid var(--line); background:var(--field); color:var(--ink); letter-spacing:.12em; border-radius:2px;}
+.ansinput::placeholder{color:var(--muted);}
+.tmsg{font-size:17px; color:var(--ink);}
+.tmsg.good{color:var(--good);}
+.tmsg.bad{color:var(--suf);}
+.rexp{display:none; font-size:17px; line-height:1.45; color:var(--ink); margin-top:12px; padding:9px 12px; border-left:3px solid var(--accent); background:var(--field); border-radius:2px;}
+.task.checked .rexp{display:block;}
+
+/* ==== разбор ошибок ==== */
+.miss-item{border-left:3px solid var(--suf); padding:8px 12px; margin:10px 0; background:var(--soft);}
+.miss-title{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--suf); font-family:Arial,sans-serif;}
+.miss-words{font-size:20px; line-height:2.1; color:var(--ink);}
+.miss-exp{font-size:16px; color:var(--muted);}
+
+/* ==== формула ==== */
+.formula{border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 16px; margin:10px 0; background:var(--field); border-radius:3px;}
+.formula-q{font-size:20px; font-weight:bold; margin-bottom:6px;}
+.formula-line{padding:4px 0; font-size:18px;}
+.if{display:inline-block; border:1px solid var(--ink); padding:0 8px; margin-right:6px; font-family:monospace;}
+
+.totop{position:fixed; right:22px; bottom:22px; width:46px; height:46px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  background:var(--accent); color:#fff; font-size:22px; line-height:1; box-shadow:var(--shadow); z-index:60;}
+html[data-theme="ishtar"] .totop{color:#0F172A;}
+</style>
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="brand">ЗАДАНИЕ 19 <span>·</span> ЕГЭ · РУССКИЙ ЯЗЫК</div>
+  <div class="topright">
+    <div class="score" id="topScore">Боевой КИМ: 0 / 5</div>
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button class="theme-btn active" type="button" data-theme="parchment">Пергамент</button>
+      <button class="theme-btn" type="button" data-theme="ishtar">Ворота Иштар</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Содержание">
+  <a class="tab active" data-step="1" href="#step-1">1 · Скелет и границы</a>
+  <a class="tab" data-step="2" href="#step-2">2 · Коварный КОТОРЫЙ</a>
+  <a class="tab" data-step="3" href="#step-3">3 · Матрёшка и вклинивание</a>
+  <a class="tab" data-step="4" href="#step-4">4 · Однородные придаточные</a>
+  <a class="tab" data-step="5" href="#step-5">5 · Стык союзов</a>
+  <a class="tab" data-step="6" href="#step-6">6 · Боевой КИМ</a>
+</nav>
+<main>
+
+<section class="step" id="step-1" data-step="1">
+  <div class="step-head">
+    <p class="kicker">Шаг 1 · разминка</p>
+    <h2>Увидеть скелет и границы</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Как найти границу</h3>
+      <ol class="alg">
+        <li><b>Основы.</b> Найди подлежащее (сплошная черта) и сказуемое (двойная черта). Сколько основ — столько частей в предложении.</li>
+        <li><b>Союз.</b> Найди союз или союзное слово: оно открывает придаточную часть.</li>
+        <li><b>Граница.</b> Запятая стоит на границе частей: перед союзом и в конце придаточного.</li>
+      </ol>
+      <div class="legend">
+        <div><span class="br br-main">[ ]</span> — главная часть</div>
+        <div><span class="br br-sub">( )</span> — придаточная часть</div>
+        <div><b class="conj">союз</b> — союз или союзное слово</div>
+        <div><span class="subj">подлежащее</span> — сплошная черта</div>
+        <div><span class="pred">сказуемое</span> — двойная черта</div>
+      </div>
+      <p class="tiny">Кликай по цифрам в предложении: красная плашка — «здесь запятая». Потом жми «Проверить» — появятся скобки, союзы и основы.</p>
+      <div class="actions">
+        <button class="btn" id="splitCheck">Проверить</button>
+        <button class="btn ghost" id="splitReset">Сброс</button>
+      </div>
+    </div>
+    <div class="card" id="splitList"></div>
+  </div>
+</section>
+
+<section class="step" id="step-2" data-step="2">
+  <div class="step-head">
+    <p class="kicker">Шаг 2 · база</p>
+    <h2>Коварный КОТОРЫЙ</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Который — не всегда на границе</h3>
+      <p>Союзное слово «который» согласуется с существительным и часто уходит внутрь придаточного вместе с ним. Граница придаточной части — там, где начинается вся группа.</p>
+      <p class="ex syn-ex" data-syn="[дом], (окна «которого» ...)"></p>
+      <p class="ex syn-ex" data-syn="[путешествие], (в ходе «которого» ...)"></p>
+      <p class="ex syn-ex" data-syn="[письмо], (ответ на «которое» ...)"></p>
+      <div class="warn"><b>Как проверить.</b> Задай вопрос от главного слова: дом (какой?) — окна которого...; суммы (какой?) — в пределах которой... Если вопрос звучит дико — граница не там.</div>
+      <p class="tiny">Предлог перед «который» — часть союзного слова: в которой, из которой, на которое, у которой.</p>
+    </div>
+    <div>
+      <p class="instr-line">Расставьте знаки препинания: укажите цифры, на месте которых в предложении должны стоять запятые.</p>
+      <div id="block2Tasks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-3" data-step="3">
+  <div class="step-head">
+    <p class="kicker">Шаг 3 · средний уровень</p>
+    <h2>Матрёшка и вклинивание</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Ступень за ступенью</h3>
+      <p><b>Последовательное подчинение («матрёшка»).</b> Каждое новое придаточное — своя пара скобок. Каждая ступень закрывается запятой на границе.</p>
+      <p class="ex syn-ex" data-syn="[Нам =сообщили=], («что» _поезд_, («который» =должен был прибыть= утром), =задерживается=)"></p>
+      <p><b>Вклинивание.</b> Придаточное стоит внутри главного — тогда у него две запятые: одна открывает, другая закрывает.</p>
+      <p class="ex syn-ex" data-syn="[_Деревня_, («в которой» _Евгений_ =скучал=), =была прелестный уголок=]"></p>
+      <div class="warn"><b>Ловушка.</b> Внутри придаточного однородные сказуемые с одиночным «и» — запятой нет. Сначала найди основу, потом решай про союз.</div>
+    </div>
+    <div>
+      <p class="instr-line">Расставьте знаки препинания: укажите цифры, на месте которых в предложении должны стоять запятые.</p>
+      <div id="block3Tasks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-4" data-step="4">
+  <div class="step-head">
+    <p class="kicker">Шаг 4 · продвинутый уровень</p>
+    <h2>Однородные придаточные с союзом И</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Одно «и» на двоих</h3>
+      <p>Два (или больше) однородных придаточных соединены <b>одиночным</b> «и» → запятая не ставится ни перед «и», ни после «и» перед вторым союзным словом.</p>
+      <p class="ex syn-ex" data-syn="[_Он_ =говорил=], («что» =любит= тишину) и («что» городской _шум_ его =утомляет=)"></p>
+      <p><b>Проверка.</b> Задай один и тот же вопрос от главного слова к каждому придаточному. Вопросы разные → придаточные не однородные, запятая остаётся.</p>
+      <p>Если «и» повторяется — запятая стоит перед каждым.</p>
+      <div class="warn"><b>Ловушка.</b> Если придаточное перед «и» заканчивается своей внутренней скобкой — запятая перед «и» остаётся: она эту скобку закрывает (см. КИМ № 4 в шаге 6).</div>
+    </div>
+    <div>
+      <p class="instr-line">Расставьте знаки препинания: укажите цифры, на месте которых в предложении должны стоять запятые.</p>
+      <div id="block4Tasks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-5" data-step="5">
+  <div class="step-head">
+    <p class="kicker">Шаг 5 · высший пилотаж</p>
+    <h2>Стык союзов и хвостик ТО / ТАК / НО</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Два союза рядом</h3>
+      <div class="formula">
+        <div class="formula-q">Встретились два союза: что если, что когда, что хотя…</div>
+        <div class="formula-line"><span class="if">есть ТО / ТАК / НО</span> на стыке запятой <b>нет</b></div>
+        <div class="formula-line"><span class="if">хвостика нет</span> на стыке запятая <b>есть</b></div>
+      </div>
+      <p class="ex syn-ex" data-syn="[_Я_ =знал=], («что», («если» _погода_ =испортится=), то _мы_ =не сможем переправиться= через реку)"></p>
+      <p class="ex syn-ex" data-syn="[_Я_ =знал=], («что», («если» _погода_ =испортится=), _мы_ =не сможем переправиться= через реку)"></p>
+      <p class="tiny">Хвостик ищи у второго союза: если… то, когда… то, хотя… но. Это парное продолжение, а не первое попавшееся «то» в предложении.</p>
+    </div>
+    <div>
+      <p class="instr-line">Расставьте знаки препинания: укажите цифры, на месте которых в предложении должны стоять запятые.</p>
+      <div id="block5Tasks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-6" data-step="6">
+  <div class="step-head">
+    <p class="kicker">Шаг 6 · боевой экзамен</p>
+    <h2>Пять номеров уровня КИМа</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Экзамен</h3>
+      <p>5 карточек. В каждом предложении пронумерованы места, где может стоять запятая. Впиши цифры по возрастанию.</p>
+      <p class="tiny">Инструкция как на экзамене: «Расставьте знаки препинания: укажите цифры, на месте которых в предложении должны стоять запятые».</p>
+      <div class="legend">
+        <div><span class="br br-main">[ ]</span> — главная часть · <span class="br br-sub">( )</span> — придаточная</div>
+        <div><b class="conj">союз</b> — союз / союзное слово</div>
+        <div><span class="subj">подлежащее</span> — сплошная черта · <span class="pred">сказуемое</span> — двойная</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="mistakesBtn">Разобрать ошибки</button>
+      </div>
+      <div id="mistakePanel"></div>
+    </div>
+    <div>
+      <p class="instr-line">Расставьте знаки препинания: укажите цифры, на месте которых в предложении должны стоять запятые.</p>
+      <div id="block6Tasks"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<a class="totop" href="#top" aria-label="Наверх" title="Наверх">↑</a>
+
+<script>
+(function(){
+'use strict';
+
+var STATE = { results: {} };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ===== превращаем разметку разбора в HTML ===== */
+/* один проход: вставленные теги больше не сканируются, поэтому class= не ловится */
+function conjHTML(t){
+  return String(t).replace(/«([^»]*)»/g, '<b class="conj">$1</b>');
+}
+
+var SYN_RE = /«([^»]*)»|_([^_]+)_|=([^=]+)=|[\[\]()]/g;
+
+function syntaxHTML(src){
+  var s = esc(src);
+  return s.replace(SYN_RE, function(m, conj, subj, pred){
+    if (conj !== undefined) return '<b class="conj">' + conj + '</b>';
+    if (subj !== undefined) return '<span class="subj">' + conjHTML(subj) + '</span>';
+    if (pred !== undefined) return '<span class="pred">' + conjHTML(pred) + '</span>';
+    if (m === '[') return '<span class="br br-main">[</span>';
+    if (m === ']') return '<span class="br br-main">]</span>';
+    if (m === '(') return '<span class="br br-sub">(</span>';
+    if (m === ')') return '<span class="br br-sub">)</span>';
+    return m;
+  });
+}
+
+function numberedHTML(src, pick){
+  var parts = src.split(/\((\d+)\)/);
+  var out = '';
+  for (var i = 0; i < parts.length; i++){
+    if (i % 2 === 0){ out += esc(parts[i]); }
+    else {
+      if (pick) out += '<button type="button" class="pos pick" data-n="' + parts[i] + '" aria-label="место ' + parts[i] + '">' + parts[i] + '</button>';
+      else out += '<span class="pos">' + parts[i] + '</span>';
+    }
+  }
+  return out;
+}
+
+function countPositions(src){
+  var m = src.match(/\(\d+\)/g);
+  return m ? m.length : 0;
+}
+
+function fmt(ans){ return ans.split('').join(', '); }
+
+/* ================= ДАННЫЕ ================= */
+
+var S1 = [
+  { id:'s1-1',
+    src:'Деревня (1) в которой (2) скучал Евгений (3) была прелестный уголок.',
+    answer:'13',
+    parse:'[_Деревня_, («в которой» _Евгений_ =скучал=), =была прелестный уголок=]',
+    explain:'Две основы: «Деревня была уголок» и «Евгений скучал». Придаточное «в которой скучал Евгений» стоит внутри главного: открывается на 1, закрывается на 3.' },
+  { id:'s1-2',
+    src:'Мы подошли к дому (1) окна (2) которого (3) были освещены ярким светом (4) и постучали в дверь.',
+    answer:'14',
+    parse:'[_Мы_ =подошли= к дому, (окна «которого» =были освещены= ярким светом), и =постучали= в дверь]',
+    explain:'Придаточное «окна которого были освещены ярким светом» вклинилось в главное: открывается на 1, закрывается на 4. На 3 запятой нет: «и» соединяет однородные сказуемые «подошли» и «постучали».' },
+  { id:'s1-3',
+    src:'Наконец показалась старая усадьба (1) хозяин (2) которой (3) давно уехал за границу.',
+    answer:'1',
+    parse:'[Наконец =показалась= старая _усадьба_], (хозяин «которой» давно =уехал= за границу)',
+    explain:'Граница — на 1: [показалась усадьба], (хозяин которой уехал за границу). Внутри «хозяин которой» запятых нет.' },
+  { id:'s1-4',
+    src:'Он вспомнил о письме (1) ответ (2) на которое (3) так и не отправил.',
+    answer:'1',
+    parse:'[_Он_ =вспомнил= о письме], (ответ на «которое» так и =не отправил=)',
+    explain:'Придаточное начинается не с «которое», а со слова «ответ»: (ответ на которое так и не отправил). Запятая — только на 1.' },
+  { id:'s1-5',
+    src:'Печорин (1) который внимательно слушал рассказ Максима Максимыча (2) вдруг улыбнулся (3) и вышел из комнаты.',
+    answer:'12',
+    parse:'[_Печорин_, (_«который»_ внимательно =слушал= рассказ Максима Максимыча), вдруг =улыбнулся= и =вышел= из комнаты]',
+    explain:'Придаточное определительное вклинилось после подлежащего: открывается на 1, закрывается на 2. На 3 запятой нет: «и» соединяет однородные сказуемые «улыбнулся» и «вышел».' }
+];
+
+var S2 = [
+  { id:'s2-1',
+    src:'Следует заметить (1) что размер страховой суммы (2) в пределах (3) которой (4) компания обязана застраховать накопления (5) чрезвычайно мал.',
+    answer:'125',
+    parse:'[=Следует заметить=], («что» _размер_ страховой суммы, (в пределах «которой» _компания_ =обязана застраховать= накопления), =чрезвычайно мал=)',
+    explain:'Две ступени: (что размер страховой суммы ... чрезвычайно мал), а внутри него — (в пределах которой компания обязана застраховать накопления). Запятые: 1 — перед «что», 2 — открывает второе придаточное, 5 — его закрывает.' },
+  { id:'s2-2',
+    src:'В 1789–1790 годы Н.М. Карамзин совершил путешествие в Европу (1) в ходе (2) которого (3) посетил Иммануила Канта в Кёнигсберге (4) и побывал в Париже в тот момент (5) когда начиналась Великая французская революция.',
+    answer:'15',
+    parse:'[В 1789–1790 годы _Н.М. Карамзин_ =совершил= путешествие в Европу, (в ходе «которого» =посетил= Иммануила Канта в Кёнигсберге и =побывал= в Париже в тот момент, («когда» =начиналась= Великая французская _революция_))]',
+    explain:'Придаточное начинается на 1: (в ходе которого посетил ... и побывал ...). На 4 запятой нет — «и» связывает однородные сказуемые «посетил» и «побывал». На 5 — второе придаточное: (когда начиналась революция).' },
+  { id:'s2-3',
+    src:'Старый парк (1) в глубине (2) которого (3) прятался заброшенный пруд (4) казался совершенно безлюдным.',
+    answer:'14',
+    parse:'[Старый _парк_, (в глубине «которого» =прятался= заброшенный _пруд_), =казался= совершенно безлюдным]',
+    explain:'(в глубине которого прятался заброшенный пруд) вклинивается в главное: 1 открывает, 4 закрывает.' },
+  { id:'s2-4',
+    src:'Мы остановились у переправы (1) берег (2) у которой (3) был крутым и обрывистым.',
+    answer:'1',
+    parse:'[_Мы_ =остановились= у переправы], (берег у «которой» =был= крутым и обрывистым)',
+    explain:'Придаточное начинается со слова «берег»: (берег у которой был крутым и обрывистым). Запятая — только на 1.' },
+  { id:'s2-5',
+    src:'Книга (1) читать (2) которую (3) посоветовал учитель (4) оказалась захватывающей.',
+    answer:'14',
+    parse:'[_Книга_, (читать «которую» =посоветовал= _учитель_), =оказалась= захватывающей]',
+    explain:'(читать которую посоветовал учитель) вклинивается после подлежащего «книга»: 1 открывает, 4 закрывает.' }
+];
+
+var S3 = [
+  { id:'s3-1',
+    src:'Я привожу эти великие примеры искусства только для того (1) чтобы ясно обозначить (2) что именно я брал за образец (3) так как отчётливо понимаю (4) насколько я далёк (5) от своих учителей.',
+    answer:'1234',
+    parse:'[_Я_ =привожу= эти великие примеры искусства только для того, («чтобы» ясно =обозначить=), («что» именно _я_ =брал= за образец), («так как» отчётливо =понимаю=), («насколько» _я_ =далёк= от своих учителей)]',
+    explain:'Четыре придаточных подряд: (чтобы ясно обозначить), (что именно я брал за образец), (так как отчётливо понимаю), (насколько я далёк от своих учителей). Границы — 1, 2, 3, 4. На 5 запятой нет: «от своих учителей» — дополнение внутри последнего придаточного.' },
+  { id:'s3-2',
+    src:'Когда наступила ночь (1) и луна осветила сад (2) мы вышли на террасу (3) откуда открывался вид на реку.',
+    answer:'23',
+    parse:'(«Когда» =наступила= _ночь_ и _луна_ =осветила= сад), [_мы_ =вышли= на террасу], («откуда» =открывался= _вид_ на реку)',
+    explain:'«Когда наступила ночь и луна осветила сад» — два однородных придаточных с одиночным «и», поэтому на 1 запятой нет. 2 — граница с главным, 3 — начало нового придаточного.' },
+  { id:'s3-3',
+    src:'Базаров молчал (1) пока Аркадий горячо доказывал свою правоту (2) и только изредка усмехался.',
+    answer:'12',
+    parse:'[_Базаров_ =молчал=, («пока» _Аркадий_ горячо =доказывал= свою правоту), и только изредка =усмехался=]',
+    explain:'Придаточное «пока Аркадий горячо доказывал свою правоту» вклинивается между однородными сказуемыми: 1 открывает, 2 закрывает. Запятая перед «и» остаётся: она закрывает придаточное.' },
+  { id:'s3-4',
+    src:'Человек (1) который не любит природу (2) и не замечает её красоты (3) обедняет собственную душу.',
+    answer:'13',
+    parse:'[_Человек_, (_«который»_ =не любит= природу и =не замечает= её красоты), =обедняет= собственную душу]',
+    explain:'Внутри придаточного однородные сказуемые «не любит» и «не замечает» с одиночным «и» → на 2 запятой нет. Запятые — 1 и 3.' },
+  { id:'s3-5',
+    src:'Нам сообщили (1) что поезд (2) который должен был прибыть утром (3) задерживается из-за непогоды.',
+    answer:'123',
+    parse:'[Нам =сообщили=], («что» _поезд_, («который» =должен был прибыть= утром), =задерживается= из-за непогоды)',
+    explain:'Матрёшка: (что поезд ... задерживается), а внутри — (который должен был прибыть утром). Запятые: 1, 2, 3.' }
+];
+
+var S4 = [
+  { id:'s4-1',
+    src:'Чтобы различать виды птиц (1) орнитологи составляют специальные определители (2) в которых дают характеристики пернатым (3) и (4) которые значительно упрощают процесс идентификации.',
+    answer:'12',
+    parse:'(«Чтобы» =различать= виды птиц), [_орнитологи_ =составляют= специальные определители], (в «которых» =дают= характеристики пернатым) и (_«которые»_ значительно =упрощают= процесс идентификации)',
+    explain:'Два однородных придаточных к слову «определители» соединены одиночным «и»: (в которых дают ...) и (которые упрощают ...). Поэтому на 3 и 4 запятых нет. Запятые — 1 и 2.' },
+  { id:'s4-2',
+    src:'Тебе всегда помогут вышестоящие товарищи (1) которые тебя знают (2) которые считают (3) что ты на своём месте (4) и которые уверены (5) что ты очень полезен (6) и (7) что без тебя им будет жить гораздо сложнее.',
+    answer:'1235',
+    parse:'[Тебе всегда =помогут= вышестоящие _товарищи_, (_«которые»_ тебя =знают=), (_«которые»_ =считают=, («что» _ты_ =на своём месте=)), и (_«которые»_ =уверены=, («что» _ты_ очень =полезен=) и («что» без тебя им =будет жить гораздо сложнее))]',
+    explain:'Придаточные однородные, относятся к «товарищи». Первые два соединены без союза (запятая 2), третье и четвёртое — с одиночным «и» (на 4 нет). Внутри — ещё однородные: (что ты полезен) и (что без тебя ...) — на 6 и 7 нет. Запятые: 1, 2, 3, 5.' },
+  { id:'s4-3',
+    src:'Он говорил (1) что любит тишину (2) и (3) что городской шум его утомляет.',
+    answer:'1',
+    parse:'[_Он_ =говорил=], («что» =любит= тишину) и («что» городской _шум_ его =утомляет=)',
+    explain:'Два однородных придаточных изъяснительных с одиночным «и» → запятая только на 1. На 2 и 3 — нет.' },
+  { id:'s4-4',
+    src:'Пьер понял (1) что всё кончено (2) и что начинать жизнь придётся заново.',
+    answer:'1',
+    parse:'[_Пьер_ =понял=], («что» _всё_ =кончено=) и («что» =начинать жизнь придётся заново=)',
+    explain:'Однородные придаточные с одиночным «и»: [Пьер понял], (что всё кончено) и (что начинать придётся заново). Запятая — только на 1.' },
+  { id:'s4-5',
+    src:'Нам рассказали (1) как строилась эта крепость (2) и какие тайны хранят её подземелья.',
+    answer:'1',
+    parse:'[Нам =рассказали=], («как» =строилась= эта _крепость_) и («какие» тайны =хранят= её _подземелья_)',
+    explain:'Однородные придаточные с одиночным «и» → только 1. На 2 и 3 запятых нет.' }
+];
+
+var S5 = [
+  { id:'s5-1',
+    src:'Я знал (1) что (2) если погода испортится (3) то мы не сможем переправиться через реку.',
+    answer:'13',
+    parse:'[_Я_ =знал=], («что», («если» _погода_ =испортится=), то _мы_ =не сможем переправиться= через реку)',
+    explain:'Стык союзов «что если». Есть хвостик «то» → на 2 запятой нет. Запятые: 1 и 3.' },
+  { id:'s5-2',
+    src:'Я знал (1) что (2) если погода испортится (3) мы не сможем переправиться через реку.',
+    answer:'123',
+    parse:'[_Я_ =знал=], («что», («если» _погода_ =испортится=), _мы_ =не сможем переправиться= через реку)',
+    explain:'Стык союзов «что если». Хвостика «то» нет → на 2 ставим запятую. Запятые: 1, 2, 3.' },
+  { id:'s5-3',
+    src:'Очевидно (1) что (2) когда человек увлечён делом (3) он не замечает течения времени.',
+    answer:'123',
+    parse:'[=Очевидно=], («что», («когда» _человек_ =увлечён= делом), _он_ =не замечает= течения времени)',
+    explain:'Стык «что когда», хвостика «то» нет → запятая на 2. Запятые: 1, 2, 3.' },
+  { id:'s5-4',
+    src:'Очевидно (1) что (2) когда человек увлечён делом (3) то время летит незаметно.',
+    answer:'13',
+    parse:'[=Очевидно=], («что», («когда» _человек_ =увлечён= делом), то _время_ =летит= незаметно)',
+    explain:'Стык «что когда», есть «то» → на 2 запятой нет. Запятые: 1 и 3.' },
+  { id:'s5-5',
+    src:'Казалось (1) что (2) хотя гроза уже прошла (3) но воздух всё ещё пах озоном.',
+    answer:'13',
+    parse:'[=Казалось=], («что», («хотя» _гроза_ уже =прошла=), но _воздух_ всё ещё =пах= озоном)',
+    explain:'Стык «что хотя», есть продолжение «но» → на 2 запятой нет. Запятые: 1 и 3.' }
+];
+
+var S6 = [
+  { id:'k-1', title:'Боевой КИМ · № 1',
+    src:'Самое лучшее то (1) что не записано (2) что сочинено и исчезло, растаяло без следа, и только творческая радость (3) которую ощущает он (4) и (5) которую ни с чем не спутать (6) доказывает (7) что стихотворение было создано (8) что прекрасное было создано.',
+    answer:'123678',
+    parse:'[Самое лучшее то, («что» =не записано=), («что» =сочинено= и =исчезло=, =растаяло= без следа), и только творческая _радость_, («которую» =ощущает= _он_) и («которую» ни с чем =не спутать=), =доказывает=, («что» _стихотворение_ =было создано=), («что» _прекрасное_ =было создано=)]',
+    explain:'Запятые 1 и 2 — однородные придаточные к «то»; 3 — открывает придаточное; на 4 и 5 запятых нет: одиночное «и» соединяет однородные (которую ощущает он) и (которую ни с чем не спутать); 6 — закрывает придаточное перед «доказывает»; 7 и 8 — бессоюзные однородные придаточные к «доказывает».' },
+  { id:'k-2', title:'Боевой КИМ · № 2',
+    src:'И вся эта длинная московская зима (1) впечатления (2) от которой (3) целиком изменили его жизнь (4) предстала перед ним в новом свете (5) как бы заново ожила в памяти (6) и взбудоражила всё то (7) что он так пытался забыть.',
+    answer:'1457',
+    parse:'[И вся эта длинная московская _зима_, (впечатления от «которой» целиком =изменили= его жизнь), =предстала= перед ним в новом свете, как бы заново =ожила= в памяти и =взбудоражила= всё то, («что» _он_ так =пытался забыть=)]',
+    explain:'Придаточное начинается со слова «впечатления» на 1 и закрывается на 4. На 5 — однородные сказуемые «предстала» и «ожила» без союза (запятая есть); на 6 — одиночное «и» перед «взбудоражила» (запятой нет); на 7 — новое придаточное «что он так пытался забыть».' },
+  { id:'k-3', title:'Боевой КИМ · № 3',
+    src:'Это был тот год (1) когда Москва начинала строить метро (2) когда приходилось ходить вдоль заборов по гнущимся доскам и возвращаться назад (3) потому что (4) забор заканчивался ямой (5) которой (6) ещё вчера не было (7) из которой (8) теперь слышался шум подземной работы.',
+    answer:'12357',
+    parse:'[_Это_ =был= тот _год_, («когда» _Москва_ =начинала строить= метро), («когда» =приходилось ходить= вдоль заборов по гнущимся доскам и =возвращаться= назад, («потому что» _забор_ =заканчивался= ямой, («которой» ещё вчера =не было=), из «которой» теперь =слышался= _шум_ подземной работы))]',
+    explain:'1 и 2 — однородные придаточные определительные без союза (когда..., когда...); 3 — придаточное причины (потому что...); 5 и 7 — бессоюзные однородные определительные: (которой ещё вчера не было) и (из которой теперь слышался шум). На 4, 6, 8 запятых нет.' },
+  { id:'k-4', title:'Боевой КИМ · № 4',
+    src:'Я не знаю (1) как человек с таким огромным умом (2) не может видеть того (3) что ясно всем (4) и не понимать (5) что заблуждается.',
+    answer:'1345',
+    parse:'[_Я_ =не знаю=], («как» _человек_ с таким огромным умом =не может видеть= того, («что» =ясно= всем), и =не понимать=, («что» =заблуждается=))',
+    explain:'На 1 — придаточное изъяснительное. На 2 запятой нет: «человек с таким огромным умом» — подлежащее, «не может видеть ... и не понимать» — однородные сказуемые. На 3 — придаточное (что ясно всем). На 4 запятая остаётся: она закрывает это придаточное перед «и не понимать». На 5 — ещё одно придаточное.' },
+  { id:'k-5', title:'Боевой КИМ · № 5',
+    src:'Когда бричка выехала со двора (1) и пыль улеглась (2) Чичиков оглянулся на дом (3) крыша (4) которого (5) покосилась (6) и подумал (7) что (8) если хозяин не возьмётся за ум (9) то имение скоро пойдёт с молотка.',
+    answer:'23679',
+    parse:'(«Когда» _бричка_ =выехала= со двора и _пыль_ =улеглась=), [_Чичиков_ =оглянулся= на дом, (крыша «которого» =покосилась=), и =подумал=, («что», («если» _хозяин_ =не возьмётся= за ум), то _имение_ скоро =пойдёт= с молотка)]',
+    explain:'На 1 запятой нет: «и» соединяет однородные придаточные времени. 2 — граница с главным. 3 и 6 — границы придаточного «крыша которого покосилась» (на 4 и 5 запятых нет). 7 — придаточное изъяснительное. На 8 запятой нет: есть хвостик «то»; на 9 запятая стоит перед «то».' }
+];
+
+/* ================= КАРТОЧКИ ================= */
+
+function taskCardHTML(s, idx, pick){
+  return '<div class="task" data-id="' + s.id + '">' +
+    '<div class="task-head"><span class="task-label">' + (s.title ? esc(s.title) : '№ ' + idx) + '</span></div>' +
+    '<div class="sent-text' + (pick ? ' pickable' : '') + '">' + numberedHTML(s.src, pick) + '</div>' +
+    '<div class="task-actions">' +
+      (pick ? '' : '<label class="anslabel">Ответ: <input class="ansinput" type="text" inputmode="numeric" autocomplete="off" placeholder="например 13" maxlength="12"></label>') +
+      '<button type="button" class="btn check">Проверить</button>' +
+      '<button type="button" class="btn ghost reset">Сброс</button>' +
+      '<span class="tmsg"></span>' +
+    '</div>' +
+    '<div class="rexp"></div>' +
+  '</div>';
+}
+
+function mountSentence(s, idx, pick, container){
+  if (!s.max) s.max = countPositions(s.src);
+  var tmp = document.createElement('div');
+  tmp.innerHTML = taskCardHTML(s, idx, pick);
+  var el = tmp.firstElementChild;
+  container.appendChild(el);
+
+  var textEl = el.querySelector('.sent-text');
+  var msg = el.querySelector('.tmsg');
+  var input = el.querySelector('.ansinput');
+
+  if (pick){
+    textEl.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.pos.pick') : null;
+      if (!b) return;
+      if (el.classList.contains('checked')) return;
+      b.classList.toggle('on');
+    });
+  }
+
+  function collectPick(){
+    var arr = [];
+    Array.prototype.forEach.call(textEl.querySelectorAll('.pos.pick.on'), function(p){ arr.push(String(p.dataset.n)); });
+    arr.sort(function(a, b){ return +a - +b; });
+    return arr.join('');
+  }
+
+  function normalize(v){
+    var arr = [];
+    String(v).replace(/[^0-9]/g, '').split('').forEach(function(ch){
+      var n = +ch;
+      if (n >= 1 && n <= s.max && arr.indexOf(ch) < 0) arr.push(ch);
+    });
+    arr.sort(function(a, b){ return +a - +b; });
+    return arr.join('');
+  }
+
+  function check(){
+    if (el.classList.contains('checked')) return;
+    var chosen;
+    if (pick){ chosen = collectPick(); }
+    else {
+      chosen = normalize(input.value);
+      if (!chosen){
+        msg.textContent = 'Впиши номера мест, например 13';
+        msg.className = 'tmsg bad';
+        return;
+      }
+    }
+    var ok = chosen === s.answer;
+    el.classList.add('checked');
+    textEl.classList.add('syn');
+    textEl.classList.remove('pickable');
+    textEl.innerHTML = syntaxHTML(s.parse);
+    msg.className = 'tmsg ' + (ok ? 'good' : 'bad');
+    msg.textContent = ok ? ('Верно! Ответ: ' + fmt(s.answer)) : ('Правильный ответ: ' + fmt(s.answer));
+    el.querySelector('.rexp').textContent = s.explain;
+    if (s.block === 6){
+      STATE.results[s.id] = { ok: ok, chosen: chosen };
+      updateCombatScore();
+    }
+  }
+
+  function reset(){
+    el.classList.remove('checked');
+    textEl.classList.remove('syn');
+    el.querySelector('.rexp').textContent = '';
+    msg.textContent = '';
+    msg.className = 'tmsg';
+    if (input) input.value = '';
+    textEl.innerHTML = numberedHTML(s.src, pick);
+    if (s.block === 6){
+      delete STATE.results[s.id];
+      updateCombatScore();
+    }
+  }
+
+  el.querySelector('.check').addEventListener('click', check);
+  el.querySelector('.reset').addEventListener('click', reset);
+  if (input){
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+  }
+
+  return { el: el, check: check, reset: reset };
+}
+
+function updateCombatScore(){
+  var total = S6.length;
+  var n = 0;
+  S6.forEach(function(s){ if (STATE.results[s.id] && STATE.results[s.id].ok) n++; });
+  document.getElementById('topScore').textContent = 'Боевой КИМ: ' + n + ' / ' + total;
+}
+
+function showMistakes(){
+  var panel = document.getElementById('mistakePanel');
+  panel.innerHTML = '';
+  var anyChecked = false, anyMistake = false;
+  S6.forEach(function(s){
+    var res = STATE.results[s.id];
+    if (!res) return;
+    anyChecked = true;
+    if (res.ok) return;
+    anyMistake = true;
+    var missed = [], extra = [];
+    s.answer.split('').forEach(function(d){ if (res.chosen.indexOf(d) < 0) missed.push(d); });
+    res.chosen.split('').forEach(function(d){ if (s.answer.indexOf(d) < 0) extra.push(d); });
+    var d = document.createElement('div');
+    d.className = 'miss-item';
+    d.innerHTML = '<div class="miss-title">' + esc(s.title) + '</div>' +
+      '<div class="miss-words">' + syntaxHTML(s.parse) + '</div>' +
+      '<div class="miss-exp">' +
+        (missed.length ? 'Пропущено: ' + missed.join(', ') + '. ' : '') +
+        (extra.length ? 'Лишнее: ' + extra.join(', ') + '. ' : '') +
+        esc(s.explain) +
+      '</div>';
+    panel.appendChild(d);
+  });
+  if (!anyChecked){ panel.innerHTML = '<p class="tiny">Сначала проверь хотя бы один КИМ.</p>'; return; }
+  if (!anyMistake){ panel.innerHTML = '<p class="tiny">Ошибок нет — чисто!</p>'; }
+}
+
+/* ================= ТЕМЫ ================= */
+var themeBtns = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+function setTheme(name){
+  if (name !== 'parchment' && name !== 'ishtar') name = 'parchment';
+  document.documentElement.setAttribute('data-theme', name);
+  themeBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.theme === name); });
+  try { localStorage.setItem('ege19-theme', name); } catch(e){}
+}
+themeBtns.forEach(function(b){
+  b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+});
+var savedTheme = null;
+try { savedTheme = localStorage.getItem('ege19-theme'); } catch(e){}
+setTheme(savedTheme || 'parchment');
+
+/* ================= SCROLL SPY ================= */
+var stepEls = Array.prototype.slice.call(document.querySelectorAll('.step'));
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+function updateSpy(){
+  var y = 140;
+  var cur = 1;
+  stepEls.forEach(function(s){
+    var top = s.getBoundingClientRect().top;
+    if (top <= y) cur = +s.dataset.step;
+  });
+  if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2)) {
+    cur = stepEls.length;
+  }
+  tabs.forEach(function(b){ b.classList.toggle('active', +b.dataset.step === cur); });
+}
+tabs.forEach(function(b){
+  b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.toggle('active', x === b); });
+  });
+});
+window.addEventListener('scroll', updateSpy, {passive:true});
+window.addEventListener('resize', updateSpy);
+
+/* ================= INIT ================= */
+document.querySelectorAll('[data-syn]').forEach(function(el){
+  el.innerHTML = syntaxHTML(el.getAttribute('data-syn'));
+});
+
+var s1list = document.getElementById('splitList');
+var s1apis = [];
+S1.forEach(function(s, i){
+  s.max = countPositions(s.src);
+  s.block = 1;
+  s1apis.push(mountSentence(s, i + 1, true, s1list));
+});
+document.getElementById('splitCheck').addEventListener('click', function(){
+  s1apis.forEach(function(api){ api.check(); });
+});
+document.getElementById('splitReset').addEventListener('click', function(){
+  s1apis.forEach(function(api){ api.reset(); });
+});
+
+function mountBlock(block, arr, containerId){
+  var c = document.getElementById(containerId);
+  arr.forEach(function(s, i){
+    s.max = countPositions(s.src);
+    s.block = block;
+    mountSentence(s, i + 1, false, c);
+  });
+}
+mountBlock(2, S2, 'block2Tasks');
+mountBlock(3, S3, 'block3Tasks');
+mountBlock(4, S4, 'block4Tasks');
+mountBlock(5, S5, 'block5Tasks');
+mountBlock(6, S6, 'block6Tasks');
+
+document.getElementById('mistakesBtn').addEventListener('click', showMistakes);
+updateCombatScore();
+updateSpy();
+
+})();
+</script>
+</body>
+</html>
