@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="emerald">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пунктуационные ловушки · ЕГЭ · задания 16–21 · шпаргалка</title>
+<style>
+:root{
+  --bg:#F5EFE0; --card:#DCE7E0; --field:#CFDCD3; --ink:#1E293B; --head:#9B1C31;
+  --accent:#0F5132; --br-s:#9B1C31; --trap:#9B1C31; --acc-fg:#fff;
+  --line:rgba(15,81,50,.25); --soft:rgba(15,81,50,.07);
+  --bar:rgba(245,239,224,.95); --shadow:0 6px 18px rgba(15,81,50,.10);
+  --muted:#5B6B5A;
+}
+html[data-theme="amethyst"]{
+  --bg:#1A1025; --card:#261836; --field:#322047; --ink:#F8F4EC; --head:#F59E0B;
+  --accent:#F59E0B; --br-s:#38BDF8; --trap:#FB7185; --acc-fg:#1A1025;
+  --line:rgba(248,244,236,.18); --soft:rgba(248,244,236,.07);
+  --bar:rgba(26,16,37,.95); --shadow:0 10px 26px rgba(0,0,0,.40);
+  --muted:#B9A9C9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; padding:0 0 70px 0; background:var(--bg); color:var(--ink);
+  font-family:Georgia,'PT Serif','Times New Roman',serif; font-size:19px; line-height:1.6;}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 34px 8px; flex-wrap:wrap;}
+.brand{font-size:12px; letter-spacing:.2em; font-family:'Helvetica Neue',Arial,sans-serif; font-weight:600; color:var(--ink);}
+.brand span{color:var(--head);}
+.topright{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.themes{display:flex; gap:4px; background:var(--soft); padding:3px; border-radius:3px;}
+.theme-btn{font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid transparent; background:transparent; color:var(--muted); padding:7px 11px; cursor:pointer; border-radius:2px;}
+.theme-btn:hover{color:var(--ink);}
+.theme-btn.active{background:var(--accent); color:var(--acc-fg); border-color:var(--accent);}
+.tabs{display:flex; gap:4px; flex-wrap:wrap; padding:10px 34px; position:sticky; top:0; z-index:50;
+  background:var(--bar); border-bottom:1px solid var(--line); backdrop-filter:blur(6px);}
+.tab{border:none; background:transparent; font:inherit; font-size:15px; padding:9px 14px; color:var(--muted);
+  cursor:pointer; border-radius:2px; text-decoration:none;}
+.tab:hover{color:var(--ink);}
+.tab.active{background:var(--accent); color:var(--acc-fg);}
+main{max-width:1280px; margin:0 auto; padding:22px 34px 60px;}
+
+/* ==== hero ==== */
+.hero{padding:14px 0 8px;}
+.kicker{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-family:'Helvetica Neue',Arial,sans-serif; margin:0 0 8px;}
+.hero h1{font-size:clamp(34px,4.6vw,64px); line-height:1.02; color:var(--head); margin:6px 0 12px;}
+.lead{color:var(--muted); font-size:18px; margin:0 0 16px;}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px 18px;
+  background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+  padding:14px 18px; border-radius:4px; box-shadow:var(--shadow);}
+.legend-item{font-size:16px;}
+
+/* ==== blocks ==== */
+.part{scroll-margin-top:74px;}
+.part + .part{margin-top:44px; padding-top:34px; border-top:1px dashed var(--line);}
+.part-head{margin-bottom:18px;}
+h2{font-size:clamp(28px,3.4vw,46px); line-height:1.08; margin:0 0 6px; color:var(--head);}
+
+/* ==== illustrations ==== */
+.ill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:16px 0;}
+.ill{margin:0; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:12px; box-shadow:var(--shadow);}
+.ill img{display:block; width:100%; height:auto; border-radius:3px;}
+.ill-fallback{display:none; min-height:150px; border:2px dashed var(--accent); border-radius:3px;
+  flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:16px; text-align:center;}
+.ill.failed .ill-fallback{display:flex;}
+.if-text{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-family:Arial,sans-serif;}
+.if-name{font-size:16px; color:var(--ink); font-family:Consolas,monospace;}
+.ill figcaption{font-size:14px; color:var(--muted); font-style:italic; margin-top:8px; line-height:1.4;}
+
+/* ==== rules ==== */
+.rule{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+  border-radius:4px; padding:16px 20px; margin:16px 0; box-shadow:var(--shadow);}
+.rule-top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px;}
+.trap-tag{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+  font-family:'Helvetica Neue',Arial,sans-serif; white-space:nowrap;}
+.rule h3{margin:0; font-size:21px; line-height:1.3; color:var(--head);}
+.rule p{margin:8px 0;}
+.note{font-size:15px; color:var(--muted); font-style:italic;}
+
+/* ==== example syntax ==== */
+.ex{background:var(--field); border:1px solid var(--line); border-radius:3px; padding:9px 14px;
+  margin:8px 0; font-size:20px; line-height:2;}
+.br-m{color:var(--accent); font-weight:900; font-size:1.12em; line-height:1; padding:0 .05em;}
+.br-s{color:var(--br-s); font-weight:900; font-size:1.12em; line-height:1; padding:0 .05em;}
+.sb{border-bottom:2px solid currentColor; padding-bottom:1px;}
+.sp{border-bottom:3px double currentColor; padding-bottom:1px;}
+.tr{color:var(--trap); font-weight:800;}
+
+/* ==== chips ==== */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0;}
+.chip{background:var(--field); border:1px solid var(--line); padding:5px 12px; border-radius:999px; font-size:16px;}
+
+/* ==== sub cards ==== */
+.split2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 0;}
+.subcard{background:var(--field); border:1px solid var(--line); border-radius:3px; padding:12px 14px; margin:10px 0;}
+.split2 .subcard{margin:0;}
+.subcard h4{margin:0 0 6px; font-size:17px; color:var(--head);}
+.subcard p{margin:6px 0;}
+.subcard .ex{margin:6px 0;}
+
+/* ==== maps ==== */
+.map{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+  border-radius:4px; padding:16px 20px; margin:16px 0; box-shadow:var(--shadow);}
+.map h3{margin:0 0 6px; font-size:22px; color:var(--head);}
+.map-item{display:grid; grid-template-columns:2em 1fr; gap:10px; padding:10px 0; border-top:1px dashed var(--line);}
+.map-item:first-of-type{border-top:none;}
+.map-num{font-family:Arial,sans-serif; font-weight:700; color:var(--accent);}
+.map-text{font-size:17px;}
+.map-ex{background:var(--field); border:1px solid var(--line); border-radius:3px; padding:8px 12px;
+  margin:6px 0 0; font-size:19px; line-height:2;}
+
+.totop{position:fixed; right:22px; bottom:22px; width:46px; height:46px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  background:var(--accent); color:var(--acc-fg); font-size:22px; line-height:1; box-shadow:var(--shadow); z-index:60;}
+
+@media (max-width:820px){.split2{grid-template-columns:1fr;}}
+@media (max-width:700px){.topbar,.tabs,main{padding-left:16px; padding-right:16px;}}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="brand">ПУНКТУАЦИЯ <span>·</span> ЕГЭ <span>·</span> ЗАДАНИЯ 16–21</div>
+  <div class="topright">
+    <div class="themes" role="group" aria-label="Тема оформления">
+      <button class="theme-btn active" type="button" data-theme="emerald">Изумруд и Кармин</button>
+      <button class="theme-btn" type="button" data-theme="amethyst">Аметист и Шафран</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Содержание">
+  <a class="tab active" href="#b16" data-target="b16">16 · Однородные и ССП</a>
+  <a class="tab" href="#b17" data-target="b17">17 · Обороты</a>
+  <a class="tab" href="#b18" data-target="b18">18 · Вводные</a>
+  <a class="tab" href="#b19" data-target="b19">19 · СПП</a>
+  <a class="tab" href="#b20" data-target="b20">20 · Стык союзов</a>
+  <a class="tab" href="#b21" data-target="b21">21 · Тире и двоеточие</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <p class="kicker">ЕГЭ · русский язык · только теория</p>
+  <h1>Шесть заданий — одна логика</h1>
+  <p class="lead">Шпаргалка по пунктуационным ловушкам заданий 16–21. Никаких тестов: только правила, схемы и примеры с разметкой.</p>
+  <div class="legend">
+    <div class="legend-item"><span class="br-m">[ ]</span> — главная часть</div>
+    <div class="legend-item"><span class="br-s">( )</span> — придаточная или оборот</div>
+    <div class="legend-item"><span class="sb">подлежащее</span> — одной чертой</div>
+    <div class="legend-item"><span class="sp">сказуемое</span> — двойной чертой</div>
+    <div class="legend-item"><span class="tr">ловушка</span> — контрастным цветом</div>
+  </div>
+</section>
+
+<!-- ================= БЛОК 16 ================= -->
+<section class="part" id="b16">
+  <div class="part-head">
+    <p class="kicker">Блок 1 · Задание 16</p>
+    <h2>Однородные члены и ССП</h2>
+    <p class="lead">Запятая перед одиночным «и» то появляется, то исчезает. Всё решает то, что стоит рядом.</p>
+  </div>
+
+  <div class="ill-grid">
+    <figure class="ill">
+      <img src="img/matreshka.jpg" alt="Золотая матрёшка — однородные члены" onerror="this.style.display='none';this.parentNode.classList.add('failed');">
+      <div class="ill-fallback"><span class="if-text">Ожидается файл</span><span class="if-name">img/matreshka.jpg</span></div>
+      <figcaption>Матрёшка: однородные члены — одна семья, но запятая между ними нужна не всегда.</figcaption>
+    </figure>
+    <figure class="ill">
+      <img src="img/headphones.jpg" alt="Союз И — связка однородных" onerror="this.style.display='none';this.parentNode.classList.add('failed');">
+      <div class="ill-fallback"><span class="if-text">Ожидается файл</span><span class="if-name">img/headphones.jpg</span></div>
+      <figcaption>Союз «и» — связка: один союз — нет запятой; два — запятая перед каждым.</figcaption>
+    </figure>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 1</span><h3>Общий второстепенный член в ССП убивает запятую перед «и»</h3></div>
+    <p>Если у двух частей сложносочинённого предложения есть общий второстепенный член (где? когда?), общее вводное слово или общая придаточная часть, запятая перед одиночным союзом «и» <b>не ставится</b>.</p>
+    <p class="ex" data-syn="В начале апреля [уже =шумели= _скворцы_] {{и}} [=летали= в саду жёлтые _бабочки_]."></p>
+    <p class="ex" data-syn="По словам старожилов, [здесь когда-то _пруд_ =был=] {{и}} [=росли= густые _ивы_]."></p>
+    <p class="ex" data-syn="Одним словом, [_он_ =опоздал=] {{и}} [_поезд_ уже =ушёл=]."></p>
+    <p class="ex" data-syn="(Когда =взошло= _солнце_), [туман =рассеялся=] {{и}} [_небо_ =прояснилось=]."></p>
+    <div class="chips">
+      <span class="chip">обстоятельство: в начале апреля</span>
+      <span class="chip">дополнение: по словам старожилов</span>
+      <span class="chip">вводное слово: одним словом</span>
+      <span class="chip">придаточная часть: когда взошло солнце</span>
+    </div>
+    <p class="note">Проверка: если общий член можно вставить в обе части — запятой нет. Если только в первую — запятая остаётся.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 2</span><h3>Однородные и неоднородные определения</h3></div>
+    <div class="split2">
+      <div class="subcard">
+        <h4>Однородные — запятая нужна</h4>
+        <p>Характеризуют предмет с одной стороны; можно вставить «и».</p>
+        <div class="chips">
+          <span class="chip">тяжёлые, холодные тучи</span>
+          <span class="chip">красные, синие, жёлтые шары</span>
+          <span class="chip">ласковый, тёплый взгляд</span>
+        </div>
+      </div>
+      <div class="subcard">
+        <h4>Неоднородные — запятой нет</h4>
+        <p>Разные признаки: размер + материал, цвет + форма.</p>
+        <div class="chips">
+          <span class="chip">большой деревянный дом</span>
+          <span class="chip">старый кожаный портфель</span>
+          <span class="chip">новый кожаный портфель</span>
+        </div>
+      </div>
+    </div>
+    <p class="ex" data-syn="[Над нами =плыли= тяжёлые, холодные _тучи_]."></p>
+    <p class="ex" data-syn="[На углу =стоял= большой деревянный _дом_]."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 3</span><h3>Двойные союзы: запятая только у второй части</h3></div>
+    <p>Перед первой частью союза запятой <b>нет</b>.</p>
+    <div class="chips">
+      <span class="chip">не только…, но и…</span>
+      <span class="chip">как…, так и…</span>
+      <span class="chip">не столько…, сколько…</span>
+      <span class="chip">хотя…, но…</span>
+      <span class="chip">если…, то…</span>
+      <span class="chip">чем…, тем…</span>
+    </div>
+    <p class="ex" data-syn="Он =любил= не только музыку, {{но и}} живопись."></p>
+    <p class="ex" data-syn="На столе =лежали= как тетради, {{так и}} книги."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 4</span><h3>Фразеологизмы с повторяющимися союзами</h3></div>
+    <p>В устойчивых оборотах запятая <b>не ставится</b>.</p>
+    <div class="chips">
+      <span class="chip">ни свет ни заря</span>
+      <span class="chip">ни рыба ни мясо</span>
+      <span class="chip">и стар и млад</span>
+      <span class="chip">и смех и грех</span>
+      <span class="chip">ни пуха ни пера</span>
+      <span class="chip">и день и ночь</span>
+      <span class="chip">и так и сяк</span>
+    </div>
+    <p class="ex" data-syn="Он =встал= ни свет ни заря."></p>
+    <p class="note">Одиночное «и» — запятой нет. Повторяющееся «и… и…» — запятая перед каждым.</p>
+  </div>
+</section>
+
+<!-- ================= БЛОК 17 ================= -->
+<section class="part" id="b17">
+  <div class="part-head">
+    <p class="kicker">Блок 2 · Задание 17</p>
+    <h2>Причастные и деепричастные обороты</h2>
+    <p class="lead">Оборот — это контур. Всё решает позиция определяемого слова и союз «и».</p>
+  </div>
+
+  <div class="ill-grid">
+    <figure class="ill">
+      <img src="img/monolith.jpg" alt="Граница оборота и золотая запятая" onerror="this.style.display='none';this.parentNode.classList.add('failed');">
+      <div class="ill-fallback"><span class="if-text">Ожидается файл</span><span class="if-name">img/monolith.jpg</span></div>
+      <figcaption>Монолит: граница оборота — там, где она действительно проходит.</figcaption>
+    </figure>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 1</span><h3>Позиция определяемого слова</h3></div>
+    <div class="split2">
+      <div class="subcard">
+        <h4>Оборот ПОСЛЕ слова → две запятые</h4>
+        <p class="ex" data-syn="[_Тропинка_, (ведущая к реке), =петляла= в траве]."></p>
+      </div>
+      <div class="subcard">
+        <h4>Оборот ДО слова → запятых нет</h4>
+        <p class="ex" data-syn="[(Ведущая к реке) _тропинка_ =петляла= в траве]."></p>
+      </div>
+    </div>
+    <p>Если оборот перед определяемым словом имеет значение причины или уступки — он обособляется.</p>
+    <p class="ex" data-syn="(Охваченный тревогой), [он =не мог= сидеть на месте]."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 2</span><h3>Однородные обороты с одиночным «и»</h3></div>
+    <p>Если два причастных или два деепричастных оборота относятся к одному слову и соединены одиночным «и», запятая не ставится ни до, ни после «и».</p>
+    <p class="ex" data-syn="[_Он_ =шёл= по улице, (опустив голову) {{и}} (не глядя по сторонам)]."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 3</span><h3>Деепричастия-наречия и фразеологизмы: НЕ обособляются</h3></div>
+    <div class="split2">
+      <div class="subcard">
+        <h4>Одиночные слова в значении «как?»</h4>
+        <div class="chips">
+          <span class="chip">читать лёжа</span>
+          <span class="chip">идти не спеша</span>
+          <span class="chip">слушать молча</span>
+          <span class="chip">отвечать шутя</span>
+          <span class="chip">работать сидя</span>
+        </div>
+      </div>
+      <div class="subcard">
+        <h4>Фразеологизмы</h4>
+        <div class="chips">
+          <span class="chip">бежать сломя голову</span>
+          <span class="chip">работать спустя рукава</span>
+          <span class="chip">слушать затаив дыхание</span>
+          <span class="chip">сидеть сложа руки</span>
+        </div>
+      </div>
+    </div>
+    <p class="ex" data-syn="[_Он_ =читал= лёжа]."></p>
+    <p class="ex" data-syn="[Они =работали= спустя рукава]."></p>
+  </div>
+</section>
+
+<!-- ================= БЛОК 18 ================= -->
+<section class="part" id="b18">
+  <div class="part-head">
+    <p class="kicker">Блок 3 · Задание 18</p>
+    <h2>Вводные слова и обращения</h2>
+    <p class="lead">Список «ложных» вводных и три слова-хамелеона — вот вся ловушка.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 1</span><h3>«Ложные вводные»: никогда не выделяются запятыми</h3></div>
+    <div class="chips">
+      <span class="chip">всё-таки</span>
+      <span class="chip">якобы</span>
+      <span class="chip">будто</span>
+      <span class="chip">как будто</span>
+      <span class="chip">именно</span>
+      <span class="chip">даже</span>
+      <span class="chip">ведь</span>
+      <span class="chip">непременно</span>
+      <span class="chip">обязательно</span>
+      <span class="chip">вряд ли</span>
+      <span class="chip">едва ли</span>
+      <span class="chip">между тем</span>
+      <span class="chip">в конечном счёте</span>
+      <span class="chip">по решению суда</span>
+      <span class="chip">буквально</span>
+      <span class="chip">исключительно</span>
+      <span class="chip">просто</span>
+    </div>
+    <p class="ex" data-syn="Он {{всё-таки}} =пришёл=."></p>
+    <p class="ex" data-syn="Это {{якобы}} =правда=."></p>
+    <p class="ex" data-syn="Он {{даже}} =не взглянул=."></p>
+    <p class="ex" data-syn="Мы {{вряд ли}} =успеем=."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 2</span><h3>Слова-хамелеоны: смотри на роль в предложении</h3></div>
+
+    <div class="subcard">
+      <h4>ОДНАКО</h4>
+      <p>В начале простого предложения или между частями сложного (= НО) → запятая только перед ним.</p>
+      <p class="ex" data-syn="[Он =обещал= прийти], {{однако}} [так и =не появился=]."></p>
+      <p>В середине простого предложения → вводное слово, выделяем с двух сторон.</p>
+      <p class="ex" data-syn="[_Мы_, {{однако}}, =не успели=]."></p>
+    </div>
+
+    <div class="subcard">
+      <h4>НАКОНЕЦ</h4>
+      <p>= под конец, напоследок → не вводное.</p>
+      <p class="ex" data-syn="{{Наконец}} [_мы_ =добрались= до станции]."></p>
+      <p>= и ещё, при перечислении доводов → вводное.</p>
+      <p class="ex" data-syn="Во-первых, холодно, во-вторых, темно и, {{наконец}}, _мы_ =устали=."></p>
+    </div>
+
+    <div class="subcard">
+      <h4>ДЕЙСТВИТЕЛЬНО / ВЕРНО / ТОЧНО</h4>
+      <p>= на самом деле (сказуемое или обстоятельство) → не вводное.</p>
+      <p class="ex" data-syn="[Он {{действительно}} =прав=]."></p>
+      <p>Выражение уверенности в начале → вводное.</p>
+      <p class="ex" data-syn="{{Действительно}}, спорить было бесполезно."></p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 3</span><h3>Обращение и частица «о»</h3></div>
+    <p>Междометие «о» перед обращением запятой от него не отделяется.</p>
+    <p class="ex" data-syn="{{О}} мой милый, мой нежный, прекрасный сад!"></p>
+    <p>Частицы «а», «о» не являются обращением; местоимения «ты» и «вы» — тоже.</p>
+    <p class="ex" data-syn="{{А}} _ты_, голубчик, =не умничай=."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Для контраста</span><h3>Что точно бывает вводным</h3></div>
+    <div class="chips">
+      <span class="chip">конечно</span>
+      <span class="chip">вероятно</span>
+      <span class="chip">кажется</span>
+      <span class="chip">по-моему</span>
+      <span class="chip">во-первых</span>
+      <span class="chip">итак</span>
+      <span class="chip">следовательно</span>
+      <span class="chip">например</span>
+      <span class="chip">к счастью</span>
+      <span class="chip">по словам…</span>
+      <span class="chip">пожалуйста</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= БЛОК 19 ================= -->
+<section class="part" id="b19">
+  <div class="part-head">
+    <p class="kicker">Блок 4 · Задание 19</p>
+    <h2>Сложноподчинённое предложение</h2>
+    <p class="lead">Три формы одной ловушки: где на самом деле начинается придаточное и где кончается запятая.</p>
+  </div>
+
+  <div class="ill-grid">
+    <figure class="ill">
+      <img src="img/iceberg.jpg" alt="Айсберг КОТОРЫЙ" onerror="this.style.display='none';this.parentNode.classList.add('failed');">
+      <div class="ill-fallback"><span class="if-text">Ожидается файл</span><span class="if-name">img/iceberg.jpg</span></div>
+      <figcaption>Айсберг: «который» прячется в глубине придаточного.</figcaption>
+    </figure>
+    <figure class="ill">
+      <img src="img/knights.jpg" alt="Рыцари подчинительных союзов" onerror="this.style.display='none';this.parentNode.classList.add('failed');">
+      <div class="ill-fallback"><span class="if-text">Ожидается файл</span><span class="if-name">img/knights.jpg</span></div>
+      <figcaption>Рыцари-союзы: у каждого своя граница.</figcaption>
+    </figure>
+    <figure class="ill">
+      <img src="img/butterfly.jpg" alt="Хрустальная бабочка — одиночное И между придаточными" onerror="this.style.display='none';this.parentNode.classList.add('failed');">
+      <div class="ill-fallback"><span class="if-text">Ожидается файл</span><span class="if-name">img/butterfly.jpg</span></div>
+      <figcaption>Бабочка: одиночное «и» держит две придаточные.</figcaption>
+    </figure>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 1</span><h3>Айсберг «который»: слово в глубине придаточного</h3></div>
+    <p>Запятая ставится не перед словом «который», а на настоящей границе придаточного — отматываем вопрос назад!</p>
+    <p class="ex" data-syn="[_Мы_ =подошли= к дому], (окна {{которого}} =были освещены=)."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 2</span><h3>Хрустальная бабочка: однородные придаточные с одиночным «и»</h3></div>
+    <p>Если два придаточных отвечают на один вопрос от одного главного и связаны одиночным «и», запятая не ставится ни до «и», ни после «и».</p>
+    <p class="ex" data-syn="[Он =сказал=], (что =устал=) {{и}} (что =хочет вернуться= домой)."></p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 3</span><h3>Вклинивание придаточного внутрь главного с однородными сказуемыми</h3></div>
+    <p>Не путай закрывающую запятую придаточного с союзом «и» между сказуемыми главной части!</p>
+    <p class="ex" data-syn="[_Печорин_, (который внимательно =слушал= рассказ), вдруг =улыбнулся= {{и}} =вышел= из комнаты]."></p>
+    <p class="note">Убери придаточное — получится «Печорин улыбнулся и вышел»: союз остаётся, запятая уходит.</p>
+  </div>
+</section>
+
+<!-- ================= БЛОК 20 ================= -->
+<section class="part" id="b20">
+  <div class="part-head">
+    <p class="kicker">Блок 5 · Задание 20</p>
+    <h2>Разные виды связи и стык союзов</h2>
+    <p class="lead">Два союза рядом: смотри на хвостик ТО / ТАК / НО.</p>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 1</span><h3>Железное правило хвоста ТО / ТАК / НО</h3></div>
+    <div class="split2">
+      <div class="subcard">
+        <h4>Хвост ЕСТЬ → запятой на стыке НЕТ</h4>
+        <p class="ex" data-syn="[Он =знал=], ({{что если}} =пойдёт= дождь), {{то}} [_мы_ =останемся= дома]."></p>
+      </div>
+      <div class="subcard">
+        <h4>Хвоста НЕТ → запятая на стыке СТАВИТСЯ</h4>
+        <p class="ex" data-syn="[Он =знал=], ({{что, если}} =пойдёт= дождь), [_мы_ =останемся= дома]."></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-top"><span class="trap-tag">Ловушка 2</span><h3>Общее придаточное для двух частей ССП</h3></div>
+    <p>Если общее придаточное стоит в начале перед двумя частями ССП, запятая перед союзом «и» между главными частями исчезает — тот же закон, что и в задании 16.</p>
+    <p class="ex" data-syn="(Когда =прозвенел= _звонок_), [_ученики_ =вышли= в коридор] {{и}} [_школа_ =наполнилась= шумом]."></p>
+  </div>
+</section>
+
+<!-- ================= БЛОК 21 ================= -->
+<section class="part" id="b21">
+  <div class="part-head">
+    <p class="kicker">Блок 6 · Задание 21</p>
+    <h2>Пунктуационный анализ текста</h2>
+    <p class="lead">Тире, двоеточие, запятая. Три карты.</p>
+  </div>
+
+  <div class="map">
+    <h3>Карта тире — 5 главных случаев</h3>
+    <div class="map-item">
+      <div class="map-num">1</div>
+      <div class="map-text">
+        <div>Между подлежащим и сказуемым.</div>
+        <p class="map-ex" data-syn="_Книга_ — =источник= знаний."></p>
+      </div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">2</div>
+      <div class="map-text">
+        <div>В бессоюзном сложном предложении: резкая смена событий, условие или время в первой части, следствие во второй.</div>
+        <p class="map-ex" data-syn="[=Наступила= _ночь_] — [=зажглись= _фонари_]."></p>
+        <p class="map-ex" data-syn="[=Любишь= кататься] — [=люби= и саночки возить]."></p>
+      </div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">3</div>
+      <div class="map-text">
+        <div>При приложении: обособленное определение, выраженное существительным, чаще в конце предложения.</div>
+        <p class="map-ex" data-syn="[Навстречу =вышел= _лесничий_] — высокий старик с густой бородой."></p>
+      </div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">4</div>
+      <div class="map-text">
+        <div>В неполном предложении: на месте пропущенного сказуемого.</div>
+        <p class="map-ex" data-syn="[За окном =шумел= _ветер_], а [в комнате — _тишина_]."></p>
+      </div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">5</div>
+      <div class="map-text">
+        <div>При однородных членах после ряда перед обобщающим словом.</div>
+        <p class="map-ex" data-syn="И _поля_, и _леса_, и _реки_ — _всё_ =укрылось= снегом."></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="map">
+    <h3>Карта двоеточия — 3 главных случая</h3>
+    <div class="map-item">
+      <div class="map-num">1</div>
+      <div class="map-text">
+        <div>В бессоюзном сложном предложении: причина, пояснение, дополнение. Можно вставить «потому что», «а именно», «что».</div>
+        <p class="map-ex" data-syn="[_Я_ =не пошёл= гулять]: [=начался= ливень]."></p>
+      </div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">2</div>
+      <div class="map-text">
+        <div>После обобщающего слова перед однородными членами.</div>
+        <p class="map-ex" data-syn="В корзине =лежали= _грибы_: белые, подосиновики и лисички."></p>
+      </div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">3</div>
+      <div class="map-text">
+        <div>При прямой речи после слов автора.</div>
+        <p class="map-ex" data-syn="Он тихо =сказал=: «Пора возвращаться»."></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="map">
+    <h3>Карта запятой — три вопроса</h3>
+    <div class="map-item">
+      <div class="map-num">1</div>
+      <div class="map-text">Разделяет: между частями сложного предложения.</div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">2</div>
+      <div class="map-text">Выделяет: обособленные обороты, вводные слова, обращения.</div>
+    </div>
+    <div class="map-item">
+      <div class="map-num">3</div>
+      <div class="map-text">Не ставится: фразеологизмы, ложные вводные, одиночное «и» при общем члене.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<a class="totop" href="#top" aria-label="Наверх" title="Наверх">↑</a>
+
+<script>
+(function(){
+'use strict';
+
+var KEY = 'pun-shpargalka-theme-v1';
+var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+
+function setTheme(name){
+  if (name !== 'emerald' && name !== 'amethyst') name = 'emerald';
+  document.documentElement.setAttribute('data-theme', name);
+  btns.forEach(function(b){ b.classList.toggle('active', b.dataset.theme === name); });
+  try { localStorage.setItem(KEY, name); } catch(e){}
+}
+btns.forEach(function(b){
+  b.addEventListener('click', function(){ setTheme(b.dataset.theme); });
+});
+var saved = null;
+try { saved = localStorage.getItem(KEY); } catch(e){}
+setTheme(saved || 'emerald');
+
+var RX = /\{\{([^}]*)\}\}|_([^_]+)_|=([^=]+)=|[\[\]()]/g;
+
+function syn(src){
+  return String(src).replace(RX, function(m, tr, sb, sp){
+    if (tr !== undefined) return '<span class="tr">' + tr + '</span>';
+    if (sb !== undefined) return '<span class="sb">' + sb + '</span>';
+    if (sp !== undefined) return '<span class="sp">' + sp + '</span>';
+    if (m === '[') return '<span class="br-m">[</span>';
+    if (m === ']') return '<span class="br-m">]</span>';
+    if (m === '(') return '<span class="br-s">(</span>';
+    if (m === ')') return '<span class="br-s">)</span>';
+    return m;
+  });
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('[data-syn]'), function(el){
+  el.innerHTML = syn(el.getAttribute('data-syn'));
+});
+
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+var parts = Array.prototype.slice.call(document.querySelectorAll('.part'));
+function spy(){
+  var y = 130;
+  var cur = parts.length ? parts[0].id : '';
+  parts.forEach(function(p){
+    if (p.getBoundingClientRect().top <= y) cur = p.id;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && parts.length){
+    cur = parts[parts.length - 1].id;
+  }
+  tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.target === cur); });
+}
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.toggle('active', x === t); });
+  });
+});
+window.addEventListener('scroll', spy, {passive:true});
+window.addEventListener('resize', spy);
+spy();
+
+})();
+</script>
+</body>
+</html>
